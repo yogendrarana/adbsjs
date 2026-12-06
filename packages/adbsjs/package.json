@@ -1,5 +1,5 @@
 {
-  "name": "ad-bs",
+  "name": "adbsjs",
   "version": "0.1.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -23,6 +23,15 @@
     "website": "yogendrarana.com.np"
   },
   "license": "ISC",
+  "homepage": "https://github.com/yogendrarana/adbsjs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yogendrarana/adbsjs.git",
+    "directory": "packages/adbsjs"
+  },
+  "bugs": {
+    "url": "https://github.com/yogendrarana/adbsjs/issues"
+  },
   "sideEffects": false,
   "files": [
     "dist",

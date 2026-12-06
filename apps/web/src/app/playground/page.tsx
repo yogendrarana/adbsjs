@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { Playground } from '@/components/playground';
 
 export const metadata: Metadata = {
-  title: 'Playground — ad-bs',
-  description: 'Interactive AD and Bikram Sambat (BS) date conversion playground powered by ad-bs.',
+  title: 'Playground — adbsjs',
+  description:
+    'Interactive AD and Bikram Sambat (BS) date conversion playground powered by adbsjs.',
 };
 
 export default function PlaygroundPage() {
@@ -15,7 +16,7 @@ export default function PlaygroundPage() {
         </h1>
         <p className="text-sm text-muted-foreground">
           Convert dates between Gregorian (AD) and Bikram Sambat (BS) live in your browser using{' '}
-          <code className="font-mono text-foreground">ad-bs</code> (1970–2084 BS).
+          <code className="font-mono text-foreground">adbsjs</code> (1970–2084 BS).
         </p>
       </div>
 

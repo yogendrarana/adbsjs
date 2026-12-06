@@ -37,11 +37,11 @@ jobs:
         run: bun run build
 
       - name: Dry-run publish (safety check)
-        working-directory: packages/adbs
+        working-directory: packages/adbsjs
         run: npm publish --dry-run --access public --no-git-checks
 
       - name: Publish to npm
-        working-directory: packages/adbs
+        working-directory: packages/adbsjs
         run: npm publish --access public --no-git-checks
 
       - name: Create GitHub Release

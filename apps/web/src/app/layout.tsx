@@ -4,7 +4,7 @@ import { ThemeProvider } from '@/components/theme_provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ad-bs — Bikram Sambat (BS) & Gregorian (AD) Date Library',
+  title: 'adbsjs — Bikram Sambat (BS) & Gregorian (AD) Date Library',
   description:
     'Zero-dependency TypeScript library for converting between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970–2084 BS).',
 };
@@ -22,7 +22,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              ad-bs · Zero-dependency Bikram Sambat (BS) &amp; Gregorian (AD) date library · ISC
+              adbsjs · Zero-dependency Bikram Sambat (BS) &amp; Gregorian (AD) date library · ISC
               License
             </div>
           </footer>

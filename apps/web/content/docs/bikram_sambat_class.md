@@ -11,7 +11,7 @@ The `BikramSambat` class wraps a validated BS date and provides getters, AD conv
 ## Construction & Parsing
 
 ```ts
-import { BikramSambat } from 'ad-bs';
+import { BikramSambat } from 'adbsjs';
 
 // Current date
 const today = BikramSambat.now(); // or new BikramSambat()

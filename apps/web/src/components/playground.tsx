@@ -1,6 +1,6 @@
 'use client';
 
-import { adToBs, BikramSambat, bsToAd, isValidBsDate, locale } from 'ad-bs';
+import { adToBs, BikramSambat, bsToAd, isValidBsDate, locale } from 'adbsjs';
 import { AlertCircle, ArrowLeftRight, Calendar, Check, CheckCircle2, Copy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -67,7 +67,7 @@ export function Playground() {
         dayNp: instance.getDayName('np'),
         daysInMonth: instance.getDaysInMonth(),
         isLeapYear: instance.isLeapYear(),
-        code: `import { adToBs, BikramSambat } from 'ad-bs';\n\nconst ad = new Date(${parsed.getFullYear()}, ${parsed.getMonth()}, ${parsed.getDate()});\nconst bs = adToBs(ad);\n// ${JSON.stringify(bs)}\n\nconst formatted = BikramSambat.fromAD(ad).format('MMMM D, YYYY', 'en');\n// '${instance.format('MMMM D, YYYY', 'en')}'`,
+        code: `import { adToBs, BikramSambat } from 'adbsjs';\n\nconst ad = new Date(${parsed.getFullYear()}, ${parsed.getMonth()}, ${parsed.getDate()});\nconst bs = adToBs(ad);\n// ${JSON.stringify(bs)}\n\nconst formatted = BikramSambat.fromAD(ad).format('MMMM D, YYYY', 'en');\n// '${instance.format('MMMM D, YYYY', 'en')}'`,
       };
     } catch (err) {
       return {
@@ -102,7 +102,7 @@ export function Playground() {
         dayNp: instance.getDayName('np'),
         daysInMonth: instance.getDaysInMonth(),
         isLeapYear: instance.isLeapYear(),
-        code: `import { bsToAd, BikramSambat } from 'ad-bs';\n\nconst ad = bsToAd({ year: ${bsYear}, month: ${bsMonth}, day: ${bsDay} });\n// '${adIso}'\n\nconst bs = new BikramSambat(${bsYear}, ${bsMonth}, ${bsDay});\nbs.toAD(); // Date(${adIso})`,
+        code: `import { bsToAd, BikramSambat } from 'adbsjs';\n\nconst ad = bsToAd({ year: ${bsYear}, month: ${bsMonth}, day: ${bsDay} });\n// '${adIso}'\n\nconst bs = new BikramSambat(${bsYear}, ${bsMonth}, ${bsDay});\nbs.toAD(); // Date(${adIso})`,
       };
     } catch (err) {
       return {

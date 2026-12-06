@@ -14,7 +14,7 @@
     "@content-collections/core": "^0.9.0",
     "@content-collections/markdown": "^0.1.4",
     "@content-collections/next": "^0.2.12",
-    "ad-bs": "workspace:*",
+    "adbsjs": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",

@@ -18,7 +18,7 @@
         "@content-collections/core": "^0.9.0",
         "@content-collections/markdown": "^0.1.4",
         "@content-collections/next": "^0.2.12",
-        "ad-bs": "workspace:*",
+        "adbsjs": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^0.511.0",
@@ -37,9 +37,9 @@
         "typescript": "^7.0.2",
       },
     },
-    "packages/adbs": {
-      "name": "ad-bs",
-      "version": "0.0.0",
+    "packages/adbsjs": {
+      "name": "adbsjs",
+      "version": "0.1.0",
       "devDependencies": {
         "@types/node": "^24.0.3",
         "tsx": "^4.19.4",
@@ -426,7 +426,7 @@
 
     "@vitest/spy": ["@vitest/spy@5.1.2", "", {}, "sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA=="],
 
-    "ad-bs": ["ad-bs@workspace:packages/adbs"],
+    "adbsjs": ["adbsjs@workspace:packages/adbsjs"],
 
     "argparse": ["argparse@1.0.10", "", { "dependencies": { "sprintf-js": "~1.0.2" } }, "sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg=="],
 

@@ -36,7 +36,7 @@ export default function HomePage() {
 
         <p className="text-lg leading-8 text-muted-foreground">
           <code className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
-            ad-bs
+            adbsjs
           </code>{' '}
           is a fast, DST-safe TypeScript library supporting{' '}
           <span className="font-medium text-foreground">1970–2084 BS</span> (
@@ -65,7 +65,7 @@ export default function HomePage() {
         <div className="pt-4">
           <div className="inline-flex items-center gap-3 rounded-lg border border-border bg-muted/60 px-4 py-2.5 font-mono text-xs text-foreground">
             <span className="text-muted-foreground">$</span>
-            <span>bun add ad-bs</span>
+            <span>bun add adbsjs</span>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ section: Getting Started
 order: 1
 ---
 
-`ad-bs` is a lightweight, zero-dependency TypeScript library for converting between Gregorian (AD) and Nepali Bikram Sambat (BS) dates across `1970–2084 BS` (`1913-04-13 AD` onward).
+`adbsjs` is a lightweight, zero-dependency TypeScript library for converting between Gregorian (AD) and Nepali Bikram Sambat (BS) dates across `1970–2084 BS` (`1913-04-13 AD` onward).
 
 ## Features
 
@@ -20,15 +20,15 @@ order: 1
 ## Installation
 
 ```bash
-npm install ad-bs
+npm install adbsjs
 # or
-bun add ad-bs
+bun add adbsjs
 ```
 
 ## Quick Start
 
 ```ts
-import { adToBs, bsToAd, BikramSambat } from 'ad-bs';
+import { adToBs, bsToAd, BikramSambat } from 'adbsjs';
 
 // Convert AD -> BS
 const bs = adToBs(new Date(2024, 1, 29));

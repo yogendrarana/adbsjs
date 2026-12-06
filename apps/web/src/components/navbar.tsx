@@ -24,7 +24,7 @@ export function Navbar() {
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <Calendar className="h-4 w-4" />
             </span>
-            <span className="font-mono text-sm tracking-tight">ad-bs</span>
+            <span className="font-mono text-sm tracking-tight">adbsjs</span>
           </Link>
 
           <nav className="flex items-center gap-1">

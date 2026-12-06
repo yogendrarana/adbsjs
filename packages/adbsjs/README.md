@@ -1,4 +1,4 @@
-# ad-bs
+# adbsjs
 
 Zero-dependency TypeScript library for converting between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (`1970–2084 BS`).
 
@@ -14,9 +14,9 @@ Zero-dependency TypeScript library for converting between Gregorian (AD) and Nep
 ## Installation
 
 ```bash
-npm install ad-bs
+npm install adbsjs
 # or
-bun add ad-bs
+bun add adbsjs
 ```
 
 ## Usage
@@ -24,7 +24,7 @@ bun add ad-bs
 ### Functional API
 
 ```ts
-import { adToBs, bsToAd, isValidBsDate, validateBsDate } from 'ad-bs';
+import { adToBs, bsToAd, isValidBsDate, validateBsDate } from 'adbsjs';
 
 // AD -> BS
 const bs = adToBs(new Date(1913, 3, 13));
@@ -41,7 +41,7 @@ validateBsDate(2080, 8, 15); // passes (throws Error if invalid)
 ### `BikramSambat` Class API
 
 ```ts
-import { BikramSambat } from 'ad-bs';
+import { BikramSambat } from 'adbsjs';
 
 // Construction & parsing
 const today = BikramSambat.now(); // or new BikramSambat()
@@ -78,8 +78,8 @@ Supported format tokens in `format()`: `YYYY`, `MMMM`, `MM`, `M`, `DD`, `D`.
 ### Locale Exports
 
 ```ts
-import { locale } from 'ad-bs';
-// or import { EN_MONTHS, EN_DAYS, NP_MONTHS, NP_DAYS } from 'ad-bs/locale';
+import { locale } from 'adbsjs';
+// or import { EN_MONTHS, EN_DAYS, NP_MONTHS, NP_DAYS } from 'adbsjs/locale';
 
 locale.EN_MONTHS.FULL; // ['Baisakh', 'Jestha', ..., 'Chaitra']
 locale.NP_MONTHS.FULL; // ['बैशाख', 'जेष्ठ', ..., 'चैत्र']
@@ -89,11 +89,11 @@ locale.NP_DAYS.SHORT; // ['आइत', 'सोम', ..., 'शनि']
 
 ### Subpath Exports
 
-- `ad-bs` — Full public API (`adToBs`, `bsToAd`, `BikramSambat`, `locale`, validation utils, types)
-- `ad-bs/core` — `adToBs`, `bsToAd`, `BikramSambat`
-- `ad-bs/locale` — `en`, `np`, `EN_MONTHS`, `EN_DAYS`, `NP_MONTHS`, `NP_DAYS`
-- `ad-bs/utils` — `validateBsDate`, `isValidBsDate`
-- `ad-bs/types` — `BSDate`, `BSDateTuple`, `BSDateOptions`, `MonthFormat`, `DayFormat`, `Lang`
+- `adbsjs` — Full public API (`adToBs`, `bsToAd`, `BikramSambat`, `locale`, validation utils, types)
+- `adbsjs/core` — `adToBs`, `bsToAd`, `BikramSambat`
+- `adbsjs/locale` — `en`, `np`, `EN_MONTHS`, `EN_DAYS`, `NP_MONTHS`, `NP_DAYS`
+- `adbsjs/utils` — `validateBsDate`, `isValidBsDate`
+- `adbsjs/types` — `BSDate`, `BSDateTuple`, `BSDateOptions`, `MonthFormat`, `DayFormat`, `Lang`
 
 ## Supported Range & Error Handling
 

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const doc = allDocs.find((d) => d.slug === slug);
   if (!doc) return {};
   return {
-    title: `${doc.title} — ad-bs Docs`,
+    title: `${doc.title} — adbsjs Docs`,
     description: doc.description,
   };
 }
