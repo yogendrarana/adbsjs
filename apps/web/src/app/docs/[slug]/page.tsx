@@ -1,8 +1,8 @@
 import { allDocs } from 'content-collections';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DocArticle } from '@/components/doc_article';
-import { DocsSidebar } from '@/components/docs_sidebar';
+import { DocArticle } from '@/components/doc-article';
+import { DocsSidebar } from '@/components/docs-sidebar';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const doc = allDocs.find((d) => d.slug === slug);
   if (!doc) return {};
   return {
-    title: `${doc.title} — adbsjs Docs`,
+    title: `${doc.title} - adbsjs Docs`,
     description: doc.description,
   };
 }
@@ -33,7 +33,7 @@ export default async function DocPage({ params }: PageProps) {
   const nextDoc = index < sorted.length - 1 ? sorted[index + 1] : undefined;
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 sm:px-6 md:flex-row">
+    <div className="flex flex-col divide-y divide-dashed divide-border md:flex-row md:divide-x md:divide-y-0">
       <DocsSidebar docs={sorted} />
       <DocArticle doc={doc} prevDoc={prevDoc} nextDoc={nextDoc} />
     </div>

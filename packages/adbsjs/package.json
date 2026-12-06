@@ -1,43 +1,17 @@
 {
   "name": "adbsjs",
   "version": "0.1.0",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "type": "module",
-  "description": "A TypeScript library for handling Nepali (Bikram Sambat) dates",
-  "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint": "biome lint .",
-    "format": "biome format --write .",
-    "check": "biome check --write .",
-    "prepublishOnly": "bun run check && bun run build && bun run test"
-  },
   "author": {
     "name": "Yogendra Rana",
     "email": "yogendrarana.dev@gmail.com",
     "website": "yogendrarana.com.np"
   },
-  "license": "ISC",
-  "homepage": "https://github.com/yogendrarana/adbsjs#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yogendrarana/adbsjs.git",
     "directory": "packages/adbsjs"
   },
-  "bugs": {
-    "url": "https://github.com/yogendrarana/adbsjs/issues"
-  },
-  "sideEffects": false,
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
+  "main": "dist/index.js",
   "devDependencies": {
     "@types/node": "^24.0.3",
     "tsx": "^4.19.4",
@@ -45,14 +19,6 @@
     "vite": "^7.0.0",
     "vitest": "^5.1.2"
   },
-  "keywords": [
-    "nepali",
-    "date",
-    "bikram sambat",
-    "bs",
-    "nepal",
-    "calendar"
-  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -74,5 +40,39 @@
       "types": "./dist/utils/index.d.ts",
       "default": "./dist/utils/index.js"
     }
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/yogendrarana/adbsjs/issues"
+  },
+  "description": "A TypeScript library for handling Nepali (Bikram Sambat) dates",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/yogendrarana/adbsjs#readme",
+  "keywords": [
+    "nepali",
+    "date",
+    "bikram sambat",
+    "bs",
+    "nepal",
+    "calendar"
+  ],
+  "license": "ISC",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "prepublishOnly": "bun run check && bun run build && bun run test"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "dist/index.d.ts"
 }

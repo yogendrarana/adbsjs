@@ -11,9 +11,12 @@
     "check": "biome check --write ."
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@content-collections/core": "^0.9.0",
     "@content-collections/markdown": "^0.1.4",
+    "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.12",
+    "@daypicker/react": "^10.0.2",
     "adbsjs": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -21,6 +24,7 @@
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.3.0",
     "zod": "^3.25.0"
   },

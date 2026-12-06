@@ -1,12 +1,41 @@
 import type { Metadata } from 'next';
-import { Navbar } from '@/components/navbar';
-import { ThemeProvider } from '@/components/theme_provider';
+import { Geist_Mono, Inter } from 'next/font/google';
+import { Footer } from '@/components/footer';
+import { Provider } from '@/components/provider';
 import './globals.css';
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+});
+
 export const metadata: Metadata = {
-  title: 'adbsjs — Bikram Sambat (BS) & Gregorian (AD) Date Library',
+  title: 'adbsjs - AD / BS Date Converter & Library',
   description:
-    'Zero-dependency TypeScript library for converting between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970–2084 BS).',
+    'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS). Zero-dependency TypeScript library.',
+  icons: {
+    icon: '/logo.jpeg',
+    shortcut: '/logo.jpeg',
+    apple: '/logo.jpeg',
+  },
+  openGraph: {
+    title: 'adbsjs - AD / BS Date Converter',
+    description:
+      'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS).',
+    images: [{ url: '/logo.jpeg', width: 2752, height: 1536, alt: 'adbsjs' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'adbsjs - AD / BS Date Converter',
+    description:
+      'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS).',
+    images: ['/logo.jpeg'],
+  },
 };
 
 export default function RootLayout({
@@ -15,18 +44,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
-        <ThemeProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              adbsjs · Zero-dependency Bikram Sambat (BS) &amp; Gregorian (AD) date library · ISC
-              License
-            </div>
-          </footer>
-        </ThemeProvider>
+        <Provider>
+          <main className="mx-auto w-full max-w-8xl flex-1 border-x border-dashed border-border">
+            {children}
+          </main>
+          <Footer />
+        </Provider>
       </body>
     </html>
   );

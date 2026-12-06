@@ -1,5 +1,6 @@
 import { defineCollection, defineConfig } from '@content-collections/core';
-import { compileMarkdown } from '@content-collections/markdown';
+import { compileMDX } from '@content-collections/mdx';
+import remarkGfm from 'remark-gfm';
 import { z } from 'zod';
 
 const docs = defineCollection({
@@ -14,11 +15,13 @@ const docs = defineCollection({
     content: z.string(),
   }),
   transform: async (document, context) => {
-    const html = await compileMarkdown(context, document);
+    const mdx = await compileMDX(context, document, {
+      remarkPlugins: [remarkGfm],
+    });
     return {
       ...document,
       slug: document._meta.path,
-      html,
+      mdx,
     };
   },
 });
