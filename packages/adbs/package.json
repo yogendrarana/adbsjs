@@ -1,0 +1,69 @@
+{
+  "name": "ad-bs",
+  "version": "0.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "description": "A TypeScript library for handling Nepali (Bikram Sambat) dates",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "prepublishOnly": "bun run check && bun run build && bun run test"
+  },
+  "author": {
+    "name": "Yogendra Rana",
+    "email": "yogendrarana.dev@gmail.com",
+    "website": "yogendrarana.com.np"
+  },
+  "license": "ISC",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "tsx": "^4.19.4",
+    "typescript": "^7.0.2",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "nepali",
+    "date",
+    "bikram sambat",
+    "bs",
+    "nepal",
+    "calendar"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./locale": {
+      "types": "./dist/locale/index.d.ts",
+      "default": "./dist/locale/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/types/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    }
+  }
+}

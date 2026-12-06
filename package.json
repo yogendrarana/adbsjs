@@ -1,70 +1,25 @@
 {
-  "name": "ad-bs",
-  "version": "0.0.0",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "type": "module",
-  "description": "A TypeScript library for handling Nepali (Bikram Sambat) dates",
+  "name": "adbs-monorepo",
+  "private": true,
+  "packageManager": "bun@1.3.10",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write .",
-    "prepare": "husky install",
-    "prepublishOnly": "npm run check && npm run build && npm test"
+    "prepare": "husky"
   },
-  "author": {
-    "name": "Yogendra Rana",
-    "email": "yogendrarana.dev@gmail.com",
-    "website": "yogendrarana.com.np"
-  },
-  "license": "ISC",
-  "sideEffects": false,
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
   "devDependencies": {
-    "@biomejs/biome": "^2.6.3",
-    "@types/node": "^24.0.3",
-    "husky": "^9.0.11",
-    "tsx": "^4.19.4",
-    "typescript": "^7.0.2",
-    "vitest": "^1.3.1"
-  },
-  "keywords": [
-    "nepali",
-    "date",
-    "bikram sambat",
-    "bs",
-    "nepal",
-    "calendar"
-  ],
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./core": {
-      "types": "./dist/core/index.d.ts",
-      "default": "./dist/core/index.js"
-    },
-    "./locale": {
-      "types": "./dist/locale/index.d.ts",
-      "default": "./dist/locale/index.js"
-    },
-    "./types": {
-      "types": "./dist/types/index.d.ts",
-      "default": "./dist/types/index.js"
-    },
-    "./utils": {
-      "types": "./dist/utils/index.d.ts",
-      "default": "./dist/utils/index.js"
-    }
+    "@biomejs/biome": "^2.6.10",
+    "husky": "^9.1.7",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
   }
 }
