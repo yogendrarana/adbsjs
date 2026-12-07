@@ -1,6 +1,6 @@
 import { getDaysInBsMonth, getDaysInBsYear } from '../data/bs-year-data.js';
 import { DAYS as EN_DAYS, MONTHS as EN_MONTHS } from '../locale/en.js';
-import { DAYS as NP_DAYS, MONTHS as NP_MONTHS } from '../locale/np.js';
+import { DAYS as NP_DAYS, MONTHS as NP_MONTHS, toNepaliDigits } from '../locale/np.js';
 import type { Lang } from '../types/index.js';
 import { validateBsDate } from '../utils/validation.js';
 import { adToBs } from './ad-to-bs.js';
@@ -103,14 +103,16 @@ export class BikramSambat {
     return new BikramSambat(targetYear, this.month, targetDay);
   }
 
-  public format(formatStr: string = 'YYYY-MM-DD', lang: Lang = 'np'): string {
+  public format(formatStr: string = 'YYYY-MM-DD', lang: Lang = 'en'): string {
+    const formatNumber = (value: string): string => (lang === 'np' ? toNepaliDigits(value) : value);
+
     const tokens: Record<string, string> = {
-      YYYY: String(this.year),
+      YYYY: formatNumber(String(this.year)),
       MMMM: this.getMonthName(lang),
-      MM: String(this.month).padStart(2, '0'),
-      M: String(this.month),
-      DD: String(this.day).padStart(2, '0'),
-      D: String(this.day),
+      MM: formatNumber(String(this.month).padStart(2, '0')),
+      M: formatNumber(String(this.month)),
+      DD: formatNumber(String(this.day).padStart(2, '0')),
+      D: formatNumber(String(this.day)),
     };
 
     return formatStr.replace(/YYYY|MMMM|MM|M|DD|D/g, (token) => tokens[token] ?? token);

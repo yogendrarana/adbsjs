@@ -65,6 +65,13 @@ describe('BikramSambat', () => {
       expect(bsDate.format('D/M/YYYY')).toBe('15/8/2080');
       expect(bsDate.format('MMMM D, YYYY', 'en')).toBe('Mangsir 15, 2080');
     });
+
+    it('should format with Nepali numerals when lang is np', () => {
+      const bsDate = new BikramSambat(2080, 8, 15);
+      expect(bsDate.format('MMMM D, YYYY', 'np')).toBe('मंसिर १५, २०८०');
+      expect(bsDate.format('YYYY-MM-DD', 'np')).toBe('२०८०-०८-१५');
+      expect(bsDate.format('D/M/YYYY', 'np')).toBe('१५/८/२०८०');
+    });
   });
 
   describe('isLeapYear', () => {

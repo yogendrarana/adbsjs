@@ -22,6 +22,10 @@ order: 1
 ```bash
 npm install adbsjs
 # or
+pnpm add adbsjs
+# or
+yarn add adbsjs
+# or
 bun add adbsjs
 ```
 
@@ -41,7 +45,7 @@ const ad = bsToAd({ year: 2080, month: 11, day: 17 });
 // Use the BikramSambat class
 const date = new BikramSambat(2080, 8, 15);
 date.format('MMMM D, YYYY', 'en'); // 'Mangsir 15, 2080'
-date.format('MMMM D, YYYY', 'np'); // 'मंसिर 15, 2080'
+date.format('MMMM D, YYYY', 'np'); // 'मंसिर १५, २०८०'
 ```
 
 ## Supported Range & Errors

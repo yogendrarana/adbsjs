@@ -16,6 +16,10 @@ Zero-dependency TypeScript library for converting between Gregorian (AD) and Nep
 ```bash
 npm install adbsjs
 # or
+pnpm add adbsjs
+# or
+yarn add adbsjs
+# or
 bun add adbsjs
 ```
 
@@ -69,7 +73,8 @@ parsed.getDayName('np'); // e.g. 'शुक्रबार'
 parsed.addYears(1); // clamps day if target month has fewer days
 parsed.format('YYYY-MM-DD'); // '2080-08-15'
 parsed.format('MMMM D, YYYY', 'en'); // 'Mangsir 15, 2080'
-parsed.format('MMMM D, YYYY', 'np'); // 'मंसिर 15, 2080'
+parsed.format('MMMM D, YYYY', 'np'); // 'मंसिर १५, २०८०'
+parsed.format('YYYY-MM-DD', 'np'); // '२०८०-०८-१५'
 parsed.toString(); // '2080-08-15'
 ```
 
