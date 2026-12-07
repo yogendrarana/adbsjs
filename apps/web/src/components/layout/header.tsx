@@ -2,6 +2,7 @@
 
 import { Star } from 'lucide-react';
 import Link from 'next/link';
+
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';

@@ -17,26 +17,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'adbsjs - AD / BS Date Converter & Library',
+  title: 'adbsjs - date converter',
   description:
     'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS). Zero-dependency TypeScript library.',
-  icons: {
-    icon: '/logo.jpeg',
-    shortcut: '/logo.jpeg',
-    apple: '/logo.jpeg',
-  },
   openGraph: {
     title: 'adbsjs - AD / BS Date Converter',
     description:
       'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS).',
-    images: [{ url: '/logo.jpeg', width: 2752, height: 1536, alt: 'adbsjs' }],
+    images: [{ url: '/adbsjs.jpeg', width: 2752, height: 1536, alt: 'adbsjs' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'adbsjs - AD / BS Date Converter',
     description:
       'Convert between Gregorian (AD) and Nepali Bikram Sambat (BS) dates (1970-2084 BS).',
-    images: ['/logo.jpeg'],
+    images: ['/adbsjs.jpeg'],
   },
 };
 
