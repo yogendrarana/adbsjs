@@ -17,6 +17,7 @@
     "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.12",
     "@daypicker/react": "^10.0.2",
+    "@vercel/analytics": "^2.0.1",
     "adbsjs": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
