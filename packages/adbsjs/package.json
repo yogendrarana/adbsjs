@@ -47,7 +47,6 @@
   "description": "A TypeScript library for handling Nepali (Bikram Sambat) dates",
   "files": [
     "dist",
-    "README.md",
     "LICENSE"
   ],
   "homepage": "https://github.com/yogendrarana/adbsjs#readme",
@@ -59,7 +58,7 @@
     "nepal",
     "calendar"
   ],
-  "license": "ISC",
+  "license": "MIT",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
