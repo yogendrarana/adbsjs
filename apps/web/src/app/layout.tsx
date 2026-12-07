@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist_Mono, Inter } from 'next/font/google';
-import { Footer } from '@/components/footer';
+import { Footer } from '@/components/layout/footer';
 import { Provider } from '@/components/provider';
 import './globals.css';
 

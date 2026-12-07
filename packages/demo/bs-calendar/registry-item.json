@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bs-calendar",
+  "type": "registry:component",
+  "description": "Bikram Sambat calendar for the current year and last 5 years.",
+  "dependencies": ["adbsjs", "lucide-react"],
+  "files": [
+    {
+      "path": "packages/demo/bs-calendar/index.tsx",
+      "type": "registry:component"
+    }
+  ]
+}

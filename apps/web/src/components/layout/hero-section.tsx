@@ -12,7 +12,7 @@ export function HeroSection() {
             <code className="font-mono text-foreground">adbsjs</code>.
           </p>
 
-          <h1 className="flex items-center justify-center gap-2.5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="flex items-center justify-center gap-2.5 text-xl font-bold tracking-tight text-foreground sm:text-3xl">
             <span>Gregorian (AD)</span>
             <ArrowLeftRight className="size-6 text-muted-foreground sm:size-7" />
             <span>Bikram Sambat (BS)</span>

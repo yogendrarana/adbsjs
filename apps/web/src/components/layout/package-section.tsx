@@ -1,5 +1,5 @@
 import { InstallCommand } from '@/components/install-command';
-import { SectionHeader } from '@/components/section-header';
+import { SectionHeader } from '@/components/layout/section-header';
 
 const HIGHLIGHTS = [
   {

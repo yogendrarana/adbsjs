@@ -1,4 +1,4 @@
-import { Header } from '@/components/header';
+import { Header } from '@/components/layout/header';
 import { getGitHubStars } from '@/lib/github';
 
 export default async function DocsLayout({ children }: { children: React.ReactNode }) {

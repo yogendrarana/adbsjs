@@ -155,64 +155,15 @@ export function Converter() {
           </TabsList>
         </Tabs>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Button variant="outline" size="xs" onClick={handleSwap} className="font-mono">
-            <ArrowLeftRight />
-            Swap
-          </Button>
-          {mode === 'ad-to-bs' ? (
-            <>
-              <Button
-                variant="outline"
-                size="xs"
-                onClick={() => setAdInput(formatAdIso(new Date()))}
-                className="font-mono"
-              >
-                Today
-              </Button>
-              <Button
-                variant="outline"
-                size="xs"
-                onClick={() => setAdInput('1913-04-13')}
-                className="font-mono"
-              >
-                1913-04-13
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="outline"
-                size="xs"
-                onClick={() => {
-                  setBsYear(initialBs.year);
-                  setBsMonth(initialBs.month);
-                  setBsDay(initialBs.day);
-                }}
-                className="font-mono"
-              >
-                Today
-              </Button>
-              <Button
-                variant="outline"
-                size="xs"
-                onClick={() => {
-                  setBsYear(1970);
-                  setBsMonth(1);
-                  setBsDay(1);
-                }}
-                className="font-mono"
-              >
-                1970-01-01
-              </Button>
-            </>
-          )}
-        </div>
+        <Button variant="outline" size="xs" onClick={handleSwap} className="font-mono">
+          <ArrowLeftRight />
+          Swap
+        </Button>
       </div>
 
       <div className="grid divide-y divide-dashed divide-border border border-dashed border-border md:grid-cols-2 md:divide-x md:divide-y-0">
         <div className="p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between border-b border-dashed border-border pb-3">
             <span className="font-mono text-xs text-muted-foreground">
               {mode === 'ad-to-bs' ? 'GREGORIAN (AD)' : 'BIKRAM SAMBAT (BS)'}
             </span>
@@ -294,6 +245,7 @@ export function Converter() {
                   Month
                 </Label>
                 <Select
+                  items={monthItems}
                   value={String(bsMonth)}
                   onValueChange={(value) => {
                     if (value) setBsMonth(Number(value));
@@ -331,7 +283,7 @@ export function Converter() {
         </div>
 
         <div className="flex flex-col justify-between bg-muted/20 p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between border-b border-dashed border-border pb-3">
             <span className="font-mono text-xs text-muted-foreground">
               {mode === 'ad-to-bs' ? 'BIKRAM SAMBAT (BS)' : 'GREGORIAN (AD)'}
             </span>
