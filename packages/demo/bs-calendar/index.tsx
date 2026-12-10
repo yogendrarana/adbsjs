@@ -1,9 +1,17 @@
 'use client';
 
-import { BikramSambat, type Lang, locale } from 'adbsjs';
+import { BikramSambat, type Lang, locale, MAX_BS_YEAR, MIN_BS_YEAR } from 'adbsjs';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import {
+  Combobox,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+} from '@/components/ui/combobox';
 import {
   Select,
   SelectItem,
@@ -12,6 +20,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+
+interface YearItem {
+  value: string;
+  label: string;
+}
 
 export function BsCalendarDemo() {
   const today = useMemo(() => {
@@ -22,11 +35,13 @@ export function BsCalendarDemo() {
     }
   }, []);
 
-  const currentYear = today.getYear();
-  const years = useMemo(() => Array.from({ length: 6 }, (_, i) => currentYear - i), [currentYear]);
+  const years = useMemo(
+    () => Array.from({ length: MAX_BS_YEAR - MIN_BS_YEAR + 1 }, (_, i) => MAX_BS_YEAR - i),
+    []
+  );
 
   const [lang, setLang] = useState<Lang>('en');
-  const [year, setYear] = useState<number>(currentYear);
+  const [year, setYear] = useState<number>(today.getYear());
   const [month, setMonth] = useState<number>(today.getMonth());
 
   const weekdays = lang === 'np' ? locale.NP_DAYS.SHORT : locale.EN_DAYS.SHORT;
@@ -40,13 +55,18 @@ export function BsCalendarDemo() {
     []
   );
 
-  const yearItems = useMemo(
+  const yearItems = useMemo<YearItem[]>(
     () =>
       years.map((y) => ({
         value: String(y),
         label: lang === 'np' ? locale.toNepaliDigits(y) : String(y),
       })),
     [years, lang]
+  );
+
+  const selectedYearItem = useMemo(
+    () => yearItems.find((item) => item.value === String(year)) ?? null,
+    [yearItems, year]
   );
 
   const monthItems = useMemo(
@@ -81,15 +101,13 @@ export function BsCalendarDemo() {
     return [...leading, ...days];
   }, [year, month, lang, today]);
 
-  const minYear = years[years.length - 1];
-  const maxYear = years[0];
-  const canPrev = month > 1 || year > minYear;
-  const canNext = month < 12 || year < maxYear;
+  const canPrev = month > 1 || year > MIN_BS_YEAR;
+  const canNext = month < 12 || year < MAX_BS_YEAR;
 
   const handlePrevMonth = () => {
     if (month > 1) {
       setMonth(month - 1);
-    } else if (year > minYear) {
+    } else if (year > MIN_BS_YEAR) {
       setYear(year - 1);
       setMonth(12);
     }
@@ -98,7 +116,7 @@ export function BsCalendarDemo() {
   const handleNextMonth = () => {
     if (month < 12) {
       setMonth(month + 1);
-    } else if (year < maxYear) {
+    } else if (year < MAX_BS_YEAR) {
       setYear(year + 1);
       setMonth(1);
     }
@@ -127,24 +145,25 @@ export function BsCalendarDemo() {
         </Select>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Select
+          <Combobox
             items={yearItems}
-            value={String(year)}
-            onValueChange={(value) => {
-              if (value) setYear(Number(value));
+            value={selectedYearItem}
+            onValueChange={(item) => {
+              if (item) setYear(Number(item.value));
             }}
           >
-            <SelectTrigger size="sm" className="w-24 min-w-0 font-mono text-xs">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectPopup>
-              {yearItems.map((item) => (
-                <SelectItem key={item.value} value={item.value} className="font-mono text-xs">
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
+            <ComboboxInput size="sm" className="w-24 font-mono text-xs" aria-label="Select year" />
+            <ComboboxPopup>
+              <ComboboxEmpty className="font-mono text-xs">No year found.</ComboboxEmpty>
+              <ComboboxList>
+                {(item: YearItem) => (
+                  <ComboboxItem key={item.value} value={item} className="font-mono text-xs">
+                    {item.label}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxPopup>
+          </Combobox>
 
           <Select
             items={monthItems}
@@ -194,7 +213,7 @@ export function BsCalendarDemo() {
             {monthNames[month - 1]} {lang === 'np' ? locale.toNepaliDigits(year) : year}
           </span>
           <span className="font-mono text-xs text-muted-foreground">
-            {minYear}-{maxYear} BS
+            {MIN_BS_YEAR}-{MAX_BS_YEAR} BS
           </span>
         </div>
 

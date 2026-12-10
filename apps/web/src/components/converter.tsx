@@ -3,7 +3,6 @@
 import { adToBs, BikramSambat, bsToAd, isValidBsDate, locale } from 'adbsjs';
 import { ArrowLeftRight, ArrowRight, CalendarIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
