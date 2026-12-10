@@ -1,4 +1,4 @@
-import { getDaysInBsMonth, getDaysInBsYear } from '../data/bs-year-data.js';
+import { getDaysInBsMonth, getDaysInBsYear } from './bs-calendar.js';
 import { DAYS as EN_DAYS, MONTHS as EN_MONTHS } from '../locale/en.js';
 import { DAYS as NP_DAYS, MONTHS as NP_MONTHS, toNepaliDigits } from '../locale/np.js';
 import type { Lang } from '../types/index.js';

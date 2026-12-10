@@ -1,12 +1,7 @@
-import {
-  getDaysBeforeBsYear,
-  getDaysInBsMonth,
-  REF_AD_DAY,
-  REF_AD_MONTH,
-  REF_AD_YEAR,
-} from '../data/bs-year-data.js';
+import { REF_AD_DAY, REF_AD_MONTH, REF_AD_YEAR } from '../data/bs-year-data.js';
 import type { BSDate } from '../types/index.js';
 import { validateBsDate } from '../utils/validation.js';
+import { getDaysBeforeBsYear, getDaysInBsMonth } from './bs-calendar.js';
 
 /**
  * Convert BS date to AD date

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { adToBs } from '../src/core/ad-to-bs.js';
 import { bsToAd } from '../src/core/bs-to-ad.js';
-import { getDaysInBsMonth, MAX_BS_YEAR } from '../src/data/bs-year-data.js';
+import { getDaysInBsMonth } from '../src/core/bs-calendar.js';
+import { MAX_BS_YEAR } from '../src/data/bs-year-data.js';
 
 describe('adToBs', () => {
   it('should convert reference AD date (1913-04-13) to reference BS date (1970-01-01)', () => {

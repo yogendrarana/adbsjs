@@ -1,4 +1,5 @@
-import { getDaysInBsMonth, MAX_BS_YEAR, MIN_BS_YEAR } from '../data/bs-year-data.js';
+import { getDaysInBsMonth } from '../core/bs-calendar.js';
+import { MAX_BS_YEAR, MIN_BS_YEAR } from '../data/bs-year-data.js';
 
 /**
  * Validates BS Year, Month, and Day.

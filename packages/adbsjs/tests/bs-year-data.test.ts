@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BS_MONTH_RLE,
-  getDaysInBsMonth,
-  getDaysInBsYear,
-  MAX_BS_YEAR,
-  MIN_BS_YEAR,
-} from '../src/data/bs-year-data.js';
+import { getDaysInBsMonth, getDaysInBsYear } from '../src/core/bs-calendar.js';
+import { BS_MONTH_RLE } from '../src/data/bs-month-rle.js';
+import { MAX_BS_YEAR, MIN_BS_YEAR } from '../src/data/bs-year-data.js';
 
 describe('bs-year-data RLE invariants', () => {
   it('should have all 12 months sum to MAX_BS_YEAR - MIN_BS_YEAR + 1 (115)', () => {

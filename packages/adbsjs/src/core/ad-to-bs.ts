@@ -1,15 +1,11 @@
+import { MAX_BS_YEAR, REF_AD_DAY, REF_AD_MONTH, REF_AD_YEAR, REF_BS_YEAR } from '../data/bs-year-data.js';
+import type { BSDate } from '../types/index.js';
 import {
   findBsYearForDayOffset,
   getDaysBeforeBsYear,
   getDaysInBsMonth,
-  MAX_BS_YEAR,
-  REF_AD_DAY,
-  REF_AD_MONTH,
-  REF_AD_YEAR,
-  REF_BS_YEAR,
   TOTAL_SUPPORTED_BS_DAYS,
-} from '../data/bs-year-data.js';
-import type { BSDate } from '../types/index.js';
+} from './bs-calendar.js';
 
 const MS_PER_DAY = 86_400_000;
 
