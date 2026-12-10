@@ -1,4 +1,10 @@
-import { MAX_BS_YEAR, REF_AD_DAY, REF_AD_MONTH, REF_AD_YEAR, REF_BS_YEAR } from '../data/bs-year-data.js';
+import {
+  MAX_BS_YEAR,
+  REF_AD_DAY,
+  REF_AD_MONTH,
+  REF_AD_YEAR,
+  REF_BS_YEAR,
+} from '../data/bs-year-data.js';
 import type { BSDate } from '../types/index.js';
 import {
   findBsYearForDayOffset,
