@@ -12,11 +12,7 @@ interface ComponentPreviewProps {
   className?: string;
 }
 
-export function ComponentPreview({
-  hasReTrigger = false,
-  className,
-  name,
-}: ComponentPreviewProps) {
+export function ComponentPreview({ hasReTrigger = false, className, name }: ComponentPreviewProps) {
   const [reTriggerKey, setReTriggerKey] = React.useState(0);
 
   const registryItem = name ? Registry[name] : undefined;
@@ -37,9 +33,7 @@ export function ComponentPreview({
       )}
       {Component ? (
         <React.Suspense
-          fallback={
-            <div className="py-10 font-mono text-xs text-muted-foreground">Loading...</div>
-          }
+          fallback={<div className="py-10 font-mono text-xs text-muted-foreground">Loading...</div>}
         >
           <Component key={reTriggerKey} />
         </React.Suspense>

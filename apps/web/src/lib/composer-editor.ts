@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
+import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import type {
   ComponentProps,
   Context,
@@ -9,7 +9,7 @@ import type {
   ReactElement,
   ReactNode,
   RefObject,
-} from "react";
+} from 'react';
 import {
   createContext,
   createElement,
@@ -20,7 +20,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-} from "react";
+} from 'react';
 import {
   type ComposerEditorController,
   type ComposerItemValue,
@@ -28,15 +28,12 @@ import {
   type ComposerValue,
   type UseComposerEditorOptions,
   useComposerEditor,
-} from "@/hooks/use-composer-editor";
+} from '@/hooks/use-composer-editor';
 
-type ComposerEditorOptions = Omit<
-  UseComposerEditorOptions,
-  "value" | "onValueChange"
-> & {
+type ComposerEditorOptions = Omit<UseComposerEditorOptions, 'value' | 'onValueChange'> & {
   value?: ComposerValue;
   defaultValue?: ComposerValue;
-  onValueChange?: UseComposerEditorOptions["onValueChange"];
+  onValueChange?: UseComposerEditorOptions['onValueChange'];
   name?: string;
   getSuggestionsAnnouncement?: (count: number) => string;
 };
@@ -51,30 +48,20 @@ function useComposerEditorContext(): ComposerContextValue | null {
 
 function useComposerContext(): Pick<
   ComposerContextValue,
-  | "value"
-  | "isEmpty"
-  | "canSubmit"
-  | "disabled"
-  | "readOnly"
-  | "status"
-  | "submit"
-  | "insertTrigger"
-  | "reset"
+  | 'value'
+  | 'isEmpty'
+  | 'canSubmit'
+  | 'disabled'
+  | 'readOnly'
+  | 'status'
+  | 'submit'
+  | 'insertTrigger'
+  | 'reset'
 > {
   const context = useComposerEditorContext();
-  if (!context)
-    throw new Error("useComposerContext must be used within Composer.");
-  const {
-    value,
-    isEmpty,
-    canSubmit,
-    disabled,
-    readOnly,
-    status,
-    submit,
-    insertTrigger,
-    reset,
-  } = context;
+  if (!context) throw new Error('useComposerContext must be used within Composer.');
+  const { value, isEmpty, canSubmit, disabled, readOnly, status, submit, insertTrigger, reset } =
+    context;
   return {
     value,
     isEmpty,
@@ -88,9 +75,7 @@ function useComposerContext(): Pick<
   };
 }
 
-function useComposerAnchorContext():
-  | RefObject<HTMLFormElement | null>
-  | undefined {
+function useComposerAnchorContext(): RefObject<HTMLFormElement | null> | undefined {
   return useComposerEditorContext()?.rootRef;
 }
 
@@ -117,15 +102,15 @@ function ComposerEditorProvider({
   const resetRef = useRef(reset);
   resetRef.current = reset;
   useEffect(() => {
-    const form = editor.rootRef.current?.closest("form");
+    const form = editor.rootRef.current?.closest('form');
     if (!form) return;
     const onReset = (event: Event) => {
       queueMicrotask(() => {
         if (!event.defaultPrevented) resetRef.current();
       });
     };
-    form.addEventListener("reset", onReset);
-    return () => form.removeEventListener("reset", onReset);
+    form.addEventListener('reset', onReset);
+    return () => form.removeEventListener('reset', onReset);
   });
 
   return createElement(
@@ -134,8 +119,8 @@ function ComposerEditorProvider({
     createElement(
       ComposerSuggestions,
       { ...editor.suggestions, getSuggestionsAnnouncement },
-      children,
-    ),
+      children
+    )
   );
 }
 
@@ -144,7 +129,7 @@ type SuggestionsContextValue = {
   items: readonly ComposerItemValue[];
   listId: string;
   highlightedId: string | undefined;
-  inputProps: ComponentProps<"div">;
+  inputProps: ComponentProps<'div'>;
   registerItem: (id: string, item: RegisteredItem | null) => void;
   registerList: (element: HTMLElement | null) => void;
   highlightItem: (value: ComposerItemValue) => void;
@@ -157,7 +142,7 @@ function useComposerSuggestionsContext(): SuggestionsContextValue | null {
 }
 
 function defaultAnnouncement(count: number): string {
-  return `${count} suggestion${count === 1 ? "" : "s"} available. Use the up and down arrow keys to navigate.`;
+  return `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate.`;
 }
 
 function ComposerSuggestions({
@@ -181,30 +166,23 @@ function ComposerSuggestions({
 }): ReactElement {
   const listId = useId();
   const [highlightedValue, setHighlightedValue] = useState<string>();
-  const [registered, setRegistered] = useState<
-    ReadonlyMap<string, RegisteredItem>
-  >(() => new Map());
-  const [listElement, registerList] = useState<HTMLElement | null>(null);
-  const registerItem = useCallback(
-    (id: string, item: RegisteredItem | null) => {
-      setRegistered((previous) => {
-        const next = new Map(previous);
-        if (item) next.set(id, item);
-        else next.delete(id);
-        return next;
-      });
-    },
-    [],
+  const [registered, setRegistered] = useState<ReadonlyMap<string, RegisteredItem>>(
+    () => new Map()
   );
+  const [listElement, registerList] = useState<HTMLElement | null>(null);
+  const registerItem = useCallback((id: string, item: RegisteredItem | null) => {
+    setRegistered((previous) => {
+      const next = new Map(previous);
+      if (item) next.set(id, item);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
   const enabledItems = items.filter(
-    (item) =>
-      !item.disabled &&
-      registered.has(item.id) &&
-      !registered.get(item.id)?.disabled,
+    (item) => !item.disabled && registered.has(item.id) && !registered.get(item.id)?.disabled
   );
   const highlightedId =
-    enabledItems.find((item) => item.id === highlightedValue)?.id ??
-    enabledItems[0]?.id;
+    enabledItems.find((item) => item.id === highlightedValue)?.id ?? enabledItems[0]?.id;
 
   function selectItem(value: ComposerItemValue): void {
     const item = enabledItems.find((item) => item.id === value.id);
@@ -222,29 +200,23 @@ function ComposerSuggestions({
       event.nativeEvent.keyCode === 229
     )
       return;
-    if (event.key === "Escape") {
+    if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
       onOpenChange(false);
       setHighlightedValue(undefined);
-    } else if (
-      event.key === "Tab" ||
-      (event.key === "Enter" && event.shiftKey)
-    ) {
+    } else if (event.key === 'Tab' || (event.key === 'Enter' && event.shiftKey)) {
       onOpenChange(false);
-    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       if (!enabledItems.length) return;
-      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
       const index = enabledItems.findIndex((item) => item.id === highlightedId);
-      const item =
-        enabledItems[
-          (index + direction + enabledItems.length) % enabledItems.length
-        ];
+      const item = enabledItems[(index + direction + enabledItems.length) % enabledItems.length];
       if (!item) return;
       setHighlightedValue(item.id);
-      registered.get(item.id)?.element.scrollIntoView({ block: "nearest" });
-    } else if (event.key === "Enter" && !event.shiftKey) {
+      registered.get(item.id)?.element.scrollIntoView({ block: 'nearest' });
+    } else if (event.key === 'Enter' && !event.shiftKey) {
       if (!enabledItems.length && submitOnEmptySuggestions) return;
       event.preventDefault();
       const item = enabledItems.find((item) => item.id === highlightedId);
@@ -262,10 +234,10 @@ function ComposerSuggestions({
         registerItem,
         registerList,
         inputProps: {
-          "aria-autocomplete": enabled ? "list" : undefined,
-          "aria-haspopup": enabled ? "listbox" : undefined,
-          "aria-controls": open ? listElement?.id || undefined : undefined,
-          "aria-activedescendant":
+          'aria-autocomplete': enabled ? 'list' : undefined,
+          'aria-haspopup': enabled ? 'listbox' : undefined,
+          'aria-controls': open ? listElement?.id || undefined : undefined,
+          'aria-activedescendant':
             open && listElement && highlightedId
               ? registered.get(highlightedId)?.element.id || undefined
               : undefined,
@@ -286,42 +258,38 @@ function ComposerSuggestions({
       },
       children,
       createElement(
-        "span",
+        'span',
         {
-          role: "status",
-          "aria-atomic": true,
+          role: 'status',
+          'aria-atomic': true,
           style: {
-            position: "absolute",
+            position: 'absolute',
             width: 1,
             height: 1,
             padding: 0,
             margin: -1,
-            overflow: "hidden",
-            clipPath: "inset(50%)",
-            whiteSpace: "nowrap",
+            overflow: 'hidden',
+            clipPath: 'inset(50%)',
+            whiteSpace: 'nowrap',
           },
         },
         open && listElement && enabledItems.length
           ? getSuggestionsAnnouncement(enabledItems.length)
-          : "",
-      ),
-    ),
+          : ''
+      )
+    )
   );
 }
 
-function useComposerItem(
-  value: ComposerItemValue | undefined,
-  disabled: boolean,
-) {
+function useComposerItem(value: ComposerItemValue | undefined, disabled: boolean) {
   const suggestions = useComposerSuggestionsContext();
   const registerItem = suggestions?.registerItem;
   const id = value?.id;
   const ref = useCallback(
     (element: HTMLElement | null) => {
-      if (id !== undefined)
-        registerItem?.(id, element ? { element, disabled } : null);
+      if (id !== undefined) registerItem?.(id, element ? { element, disabled } : null);
     },
-    [id, disabled, registerItem],
+    [id, disabled, registerItem]
   );
   const highlighted = id !== undefined && id === suggestions?.highlightedId;
   return {
@@ -332,12 +300,12 @@ function useComposerItem(
         id !== undefined && suggestions
           ? `${suggestions.listId}-${encodeURIComponent(id)}`
           : undefined,
-      role: suggestions ? "option" : undefined,
+      role: suggestions ? 'option' : undefined,
       tabIndex: suggestions ? -1 : undefined,
-      "aria-selected": suggestions ? highlighted : undefined,
-      "aria-disabled": disabled || undefined,
-      "data-highlighted": highlighted ? "" : undefined,
-      "data-disabled": disabled ? "" : undefined,
+      'aria-selected': suggestions ? highlighted : undefined,
+      'aria-disabled': disabled || undefined,
+      'data-highlighted': highlighted ? '' : undefined,
+      'data-disabled': disabled ? '' : undefined,
       onPointerMove: () => {
         if (!disabled && value) suggestions?.highlightItem(value);
       },
@@ -351,13 +319,10 @@ function useComposerItem(
   };
 }
 
-function focusComposerInput(
-  event: MouseEvent<HTMLFormElement>,
-  preventDefault: boolean,
-): void {
+function focusComposerInput(event: MouseEvent<HTMLFormElement>, preventDefault: boolean): void {
   if (event.defaultPrevented || !(event.target instanceof Element)) return;
   const interactive = event.target.closest(
-    "button, a, input, select, textarea, label, summary, [data-slot='composer-input'], [contenteditable], [role='button'], [role='combobox'], [role='menuitem'], [tabindex]:not([tabindex='-1'])",
+    "button, a, input, select, textarea, label, summary, [data-slot='composer-input'], [contenteditable], [role='button'], [role='combobox'], [role='menuitem'], [tabindex]:not([tabindex='-1'])"
   );
   if (
     interactive &&
@@ -365,9 +330,7 @@ function focusComposerInput(
     event.currentTarget.contains(interactive)
   )
     return;
-  const input = event.currentTarget.querySelector<HTMLElement>(
-    '[data-slot="composer-input"]',
-  );
+  const input = event.currentTarget.querySelector<HTMLElement>('[data-slot="composer-input"]');
   if (!input || input.matches(":disabled, [aria-disabled='true']")) return;
   if (preventDefault) event.preventDefault();
   input.focus();
@@ -407,8 +370,8 @@ function useComposerInputLayout() {
       // Reconcile here so conditional controls don't require a new observer.
       const nextControls = new Set(
         frame?.querySelectorAll<HTMLElement>(
-          ':scope > [data-slot="composer-actions"] > [data-slot="composer-action-group"]',
-        ),
+          ':scope > [data-slot="composer-actions"] > [data-slot="composer-action-group"]'
+        )
       );
       for (const control of controls) {
         if (!nextControls.has(control)) {
@@ -424,62 +387,54 @@ function useComposerInputLayout() {
       }
       const style = getComputedStyle(input);
       const lineHeight =
-        Number.parseFloat(style.lineHeight) ||
-        Number.parseFloat(style.fontSize) * 1.2;
-      const padding =
-        Number.parseFloat(style.paddingTop) +
-        Number.parseFloat(style.paddingBottom);
+        Number.parseFloat(style.lineHeight) || Number.parseFloat(style.fontSize) * 1.2;
+      const padding = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
       for (const [property, value] of [
-        ["--composer-line-height", `${lineHeight}px`],
-        ["--composer-input-padding", `${padding}px`],
+        ['--composer-line-height', `${lineHeight}px`],
+        ['--composer-input-padding', `${padding}px`],
       ] as const) {
         if (scroll.style.getPropertyValue(property) !== value) {
           scroll.style.setProperty(property, value);
         }
       }
-      if (!frame || frame.dataset.layout !== "adaptive" || !controls.size) {
-        frame?.removeAttribute("data-multiline");
+      if (!frame || frame.dataset.layout !== 'adaptive' || !controls.size) {
+        frame?.removeAttribute('data-multiline');
         return;
       }
-      const minRows = Number.parseFloat(
-        style.getPropertyValue("--composer-min-rows"),
-      );
+      const minRows = Number.parseFloat(style.getPropertyValue('--composer-min-rows'));
       if (minRows > 1) {
-        frame.toggleAttribute("data-multiline", true);
+        frame.toggleAttribute('data-multiline', true);
         return;
       }
 
       // Measure at the narrow, one-line width even after the actions move below.
       // This keeps the layout from oscillating when full-width text fits one line.
-      frame.removeAttribute("data-multiline");
-      const minHeight = input.style.getPropertyValue("min-height");
-      const minHeightPriority = input.style.getPropertyPriority("min-height");
-      input.style.setProperty("min-height", "0px", "important");
+      frame.removeAttribute('data-multiline');
+      const minHeight = input.style.getPropertyValue('min-height');
+      const minHeightPriority = input.style.getPropertyPriority('min-height');
+      input.style.setProperty('min-height', '0px', 'important');
       const contentHeight = input.scrollHeight;
       if (minHeight) {
-        input.style.setProperty("min-height", minHeight, minHeightPriority);
+        input.style.setProperty('min-height', minHeight, minHeightPriority);
       } else {
-        input.style.removeProperty("min-height");
+        input.style.removeProperty('min-height');
       }
-      frame.toggleAttribute(
-        "data-multiline",
-        contentHeight > lineHeight * 1.5 + padding,
-      );
+      frame.toggleAttribute('data-multiline', contentHeight > lineHeight * 1.5 + padding);
     }
     scheduleMeasureRef.current = scheduleMeasure;
     measure();
     observer.observe(input);
     if (frame) observer.observe(frame);
-    input.addEventListener("input", scheduleMeasure);
-    window.addEventListener("resize", scheduleMeasure);
-    document.fonts.addEventListener("loadingdone", scheduleMeasure);
+    input.addEventListener('input', scheduleMeasure);
+    window.addEventListener('resize', scheduleMeasure);
+    document.fonts.addEventListener('loadingdone', scheduleMeasure);
     return () => {
       scheduleMeasureRef.current = null;
       if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       observer.disconnect();
-      input.removeEventListener("input", scheduleMeasure);
-      window.removeEventListener("resize", scheduleMeasure);
-      document.fonts.removeEventListener("loadingdone", scheduleMeasure);
+      input.removeEventListener('input', scheduleMeasure);
+      window.removeEventListener('resize', scheduleMeasure);
+      document.fonts.removeEventListener('loadingdone', scheduleMeasure);
     };
   }, [input]);
   // Controlled drafts, layout props, and conditional actions can change without
@@ -500,7 +455,7 @@ export {
   type ComposerValue,
   getComposerText,
   useComposerFilter,
-} from "@/hooks/use-composer-editor";
+} from '@/hooks/use-composer-editor';
 export type { ComposerEditorOptions };
 export {
   ComposerEditorProvider,

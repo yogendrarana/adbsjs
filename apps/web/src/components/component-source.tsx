@@ -34,8 +34,7 @@ export function ComponentSource({
   if (!codeToRender) {
     return (
       <p className="py-10 text-sm text-muted-foreground">
-        Code for <code className="bg-muted px-1.5 py-0.5 font-mono text-xs">{name}</code> not
-        found.
+        Code for <code className="bg-muted px-1.5 py-0.5 font-mono text-xs">{name}</code> not found.
       </p>
     );
   }

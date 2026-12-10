@@ -162,18 +162,15 @@ export function Converter() {
       </div>
 
       <div className="grid divide-y divide-dashed divide-border border border-dashed border-border md:grid-cols-2 md:divide-x md:divide-y-0">
-        <div className="p-6">
-          <div className="mb-4 flex items-center justify-between border-b border-dashed border-border pb-3">
+        <div>
+          <div className="px-6 py-5 flex items-center justify-between border-b border-dashed border-border">
             <span className="font-mono text-xs text-muted-foreground">
               {mode === 'ad-to-bs' ? 'GREGORIAN (AD)' : 'BIKRAM SAMBAT (BS)'}
             </span>
-            <Badge variant="outline" size="sm" className="font-mono">
-              Input
-            </Badge>
           </div>
 
           {mode === 'ad-to-bs' ? (
-            <div className="space-y-2">
+            <div className="px-6 py-5 space-y-2">
               <Label htmlFor="ad-date-input" className="font-mono text-xs text-muted-foreground">
                 Select AD date
               </Label>
@@ -224,7 +221,7 @@ export function Converter() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-3">
+            <div className="px-6 py-5 grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="bs-year-input" className="font-mono text-xs text-muted-foreground">
                   Year
@@ -241,7 +238,10 @@ export function Converter() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="bs-month-select" className="font-mono text-xs text-muted-foreground">
+                <Label
+                  htmlFor="bs-month-select"
+                  className="font-mono text-xs text-muted-foreground"
+                >
                   Month
                 </Label>
                 <Select
@@ -282,17 +282,17 @@ export function Converter() {
           )}
         </div>
 
-        <div className="flex flex-col justify-between bg-muted/20 p-6">
-          <div className="mb-4 flex items-center justify-between border-b border-dashed border-border pb-3">
+        <div>
+          <div className="px-6 py-5 flex items-center justify-between border-b border-dashed border-border">
             <span className="font-mono text-xs text-muted-foreground">
               {mode === 'ad-to-bs' ? 'BIKRAM SAMBAT (BS)' : 'GREGORIAN (AD)'}
             </span>
           </div>
 
           {'error' in activeResult ? (
-            <p className="font-mono text-xs text-destructive">{activeResult.error}</p>
+            <p className="px-6 py-5 font-mono text-xs text-destructive">{activeResult.error}</p>
           ) : (
-            <div className="space-y-2">
+            <div className="px-6 py-5 space-y-2">
               <div className="font-mono text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 {activeResult.primary}
               </div>
@@ -300,7 +300,7 @@ export function Converter() {
                 {activeResult.enFull}
                 <span className="text-muted-foreground"> / {activeResult.npFull}</span>
               </div>
-              <div className="pt-1 font-mono text-xs text-muted-foreground">
+              <div className="font-mono text-xs text-muted-foreground">
                 {activeResult.weekday} / {activeResult.meta}
               </div>
             </div>

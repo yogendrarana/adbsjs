@@ -25,7 +25,10 @@ export const mdxComponents = {
   ),
   ul: ({ className, ...props }: ComponentPropsWithoutRef<'ul'>) => (
     <ul
-      className={cn('my-3.5 list-disc space-y-1.5 pl-5 text-sm leading-6 text-foreground/90', className)}
+      className={cn(
+        'my-3.5 list-disc space-y-1.5 pl-5 text-sm leading-6 text-foreground/90',
+        className
+      )}
       {...props}
     />
   ),
@@ -43,13 +46,19 @@ export const mdxComponents = {
   ),
   a: ({ className, ...props }: ComponentPropsWithoutRef<'a'>) => (
     <a
-      className={cn('font-medium text-foreground underline underline-offset-4 hover:opacity-70', className)}
+      className={cn(
+        'font-medium text-foreground underline underline-offset-4 hover:opacity-70',
+        className
+      )}
       {...props}
     />
   ),
   blockquote: ({ className, ...props }: ComponentPropsWithoutRef<'blockquote'>) => (
     <blockquote
-      className={cn('my-4 border-l-2 border-border pl-4 text-sm italic text-muted-foreground', className)}
+      className={cn(
+        'my-4 border-l-2 border-border pl-4 text-sm italic text-muted-foreground',
+        className
+      )}
       {...props}
     />
   ),

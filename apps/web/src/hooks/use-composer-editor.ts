@@ -1,23 +1,9 @@
-"use client";
+'use client';
 
-import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
-import type {
-  ComponentProps,
-  FormEvent,
-  KeyboardEvent,
-  RefObject,
-} from "react";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import {
-  COMPOSER_CLIPBOARD_TYPE,
-  parseComposerClipboard,
-} from "@/lib/composer-clipboard";
+import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
+import type { ComponentProps, FormEvent, KeyboardEvent, RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { COMPOSER_CLIPBOARD_TYPE, parseComposerClipboard } from '@/lib/composer-clipboard';
 import {
   type ActiveQuery,
   type ComposerItemValue,
@@ -39,11 +25,11 @@ import {
   readValue,
   restoreSelection,
   writeValue,
-} from "@/lib/composer-document";
-import { continuesPastQuery } from "@/lib/composer-query";
+} from '@/lib/composer-document';
+import { continuesPastQuery } from '@/lib/composer-query';
 
 type ComposerChangeDetails = {
-  reason: "input" | "selection" | "history" | "reset";
+  reason: 'input' | 'selection' | 'history' | 'reset';
 };
 type UseComposerEditorOptions = {
   value: ComposerValue;
@@ -57,13 +43,13 @@ type UseComposerEditorOptions = {
   readOnly?: boolean;
   submitDisabled?: boolean;
   allowEmpty?: boolean;
-  submitOnEnter?: "desktop" | "always" | "never";
+  submitOnEnter?: 'desktop' | 'always' | 'never';
 };
 
 type ComposerEditorController = {
   value: ComposerValue;
-  inputProps: ComponentProps<"div">;
-  formProps: Pick<ComponentProps<"form">, "onSubmit">;
+  inputProps: ComponentProps<'div'>;
+  formProps: Pick<ComponentProps<'form'>, 'onSubmit'>;
   rootRef: RefObject<HTMLFormElement | null>;
   isEmpty: boolean;
   isTextarea: boolean;
@@ -74,7 +60,7 @@ type ComposerEditorController = {
   submit: () => void;
   insertTrigger: (character: string) => void;
   reset: (value?: ComposerValue) => void;
-  status: "ready" | "loading" | "error";
+  status: 'ready' | 'loading' | 'error';
   tokenHosts: readonly HTMLSpanElement[];
   suggestions: {
     enabled: boolean;
@@ -98,7 +84,7 @@ export function useComposerEditor({
   readOnly = false,
   submitDisabled = false,
   allowEmpty = false,
-  submitOnEnter = "always",
+  submitOnEnter = 'always',
 }: UseComposerEditorOptions): ComposerEditorController {
   const inputRef = useRef<HTMLDivElement>(null);
   const [inputElement, setInputElement] = useState<HTMLDivElement | null>(null);
@@ -106,7 +92,7 @@ export function useComposerEditor({
     inputRef.current = element;
     setInputElement(element);
   }, []);
-  const isTextarea = inputElement?.tagName === "TEXTAREA";
+  const isTextarea = inputElement?.tagName === 'TEXTAREA';
   const history = useRef<{
     current: ComposerSnapshot;
     past: ComposerSnapshot[];
@@ -117,15 +103,15 @@ export function useComposerEditor({
     current: { value, selection: null },
     past: [],
     future: [],
-    inputType: "",
+    inputType: '',
     timestamp: 0,
   });
   const pendingInput = useRef({
-    type: "",
+    type: '',
     selection: null as ComposerSelection | null,
   });
   const lastSelection = useRef<ComposerSelection | null>(null);
-  const historyAction = useRef<(direction: "undo" | "redo") => void>(() => {});
+  const historyAction = useRef<(direction: 'undo' | 'redo') => void>(() => {});
   const rootRef = useRef<HTMLFormElement>(null);
   const composing = useRef(false);
   const [isComposing, setIsComposing] = useState(false);
@@ -163,15 +149,12 @@ export function useComposerEditor({
 
   const syncTokenHosts = useCallback((input: HTMLDivElement): void => {
     const next = Array.from(
-      input.querySelectorAll<HTMLSpanElement>(
-        '[data-slot="composer-token-renderer"]',
-      ),
+      input.querySelectorAll<HTMLSpanElement>('[data-slot="composer-token-renderer"]')
     );
     setTokenHosts((previous) =>
-      previous.length === next.length &&
-      previous.every((host, index) => host === next[index])
+      previous.length === next.length && previous.every((host, index) => host === next[index])
         ? previous
-        : next,
+        : next
     );
   }, []);
 
@@ -179,32 +162,29 @@ export function useComposerEditor({
     onQueryChangeRef.current?.(
       queryCharacter && queryText !== undefined && queryKey
         ? { character: queryCharacter, text: queryText, key: queryKey }
-        : null,
+        : null
     );
   }, [queryCharacter, queryText, queryKey]);
 
   useEffect(() => {
     if (
       query &&
-      (disabled ||
-        readOnly ||
-        !triggers.some((item) => item.character === query.character))
+      (disabled || readOnly || !triggers.some((item) => item.character === query.character))
     )
       setQuery(null);
   }, [disabled, readOnly, query, triggers]);
 
   useLayoutEffect(() => {
     const input = inputElement;
-    if (!input || input instanceof HTMLTextAreaElement || disabled || readOnly)
-      return;
+    if (!input || input instanceof HTMLTextAreaElement || disabled || readOnly) return;
     const initializeCaret = (): void => {
       if (composing.current || readValue(input).length > 0) return;
       input.ownerDocument.getSelection()?.setBaseAndExtent(input, 0, input, 0);
     };
     // Initialize before focusin, while the drawer's temporary focus geometry is
     // still applied, so Safari doesn't pan to reveal the empty editor's caret.
-    input.addEventListener("focus", initializeCaret);
-    return () => input.removeEventListener("focus", initializeCaret);
+    input.addEventListener('focus', initializeCaret);
+    return () => input.removeEventListener('focus', initializeCaret);
   }, [inputElement, disabled, readOnly]);
 
   useEffect(() => {
@@ -212,18 +192,13 @@ export function useComposerEditor({
     if (!input || input instanceof HTMLTextAreaElement) return;
     const beforeInput = (event: InputEvent) => {
       if (event.defaultPrevented) return;
-      if (disabled || readOnly || event.inputType.startsWith("format")) {
+      if (disabled || readOnly || event.inputType.startsWith('format')) {
         event.preventDefault();
         return;
       }
-      if (
-        event.inputType === "historyUndo" ||
-        event.inputType === "historyRedo"
-      ) {
+      if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
         event.preventDefault();
-        historyAction.current(
-          event.inputType === "historyUndo" ? "undo" : "redo",
-        );
+        historyAction.current(event.inputType === 'historyUndo' ? 'undo' : 'redo');
       } else if (!composing.current) {
         pendingInput.current = {
           type: event.inputType,
@@ -231,8 +206,8 @@ export function useComposerEditor({
         };
       }
     };
-    input.addEventListener("beforeinput", beforeInput);
-    return () => input.removeEventListener("beforeinput", beforeInput);
+    input.addEventListener('beforeinput', beforeInput);
+    return () => input.removeEventListener('beforeinput', beforeInput);
   }, [inputElement, disabled, readOnly]);
 
   useEffect(() => {
@@ -243,9 +218,8 @@ export function useComposerEditor({
         queryAction.current();
       }
     };
-    document.addEventListener("selectionchange", onSelectionChange);
-    return () =>
-      document.removeEventListener("selectionchange", onSelectionChange);
+    document.addEventListener('selectionchange', onSelectionChange);
+    return () => document.removeEventListener('selectionchange', onSelectionChange);
   }, []);
 
   // Check each commit, including edits the controlled owner rejects without changing value.
@@ -255,7 +229,7 @@ export function useComposerEditor({
     const expected: ComposerValue =
       input instanceof HTMLTextAreaElement
         ? getComposerText(value)
-          ? [{ type: "text", text: getComposerText(value) }]
+          ? [{ type: 'text', text: getComposerText(value) }]
           : []
         : value;
     if (!equalValue(history.current.current.value, expected)) {
@@ -264,7 +238,7 @@ export function useComposerEditor({
         current: { value: expected, selection: null },
         past: [],
         future: [],
-        inputType: "",
+        inputType: '',
         timestamp: 0,
       };
     }
@@ -294,13 +268,10 @@ export function useComposerEditor({
       !(input instanceof HTMLTextAreaElement)
         ? currentQuery(input, triggers)
         : null;
-    if (!next || next.key !== dismissedQuery.current)
-      dismissedQuery.current = null;
+    if (!next || next.key !== dismissedQuery.current) dismissedQuery.current = null;
     const active = next?.key === dismissedQuery.current ? null : next;
     setQuery((previous) =>
-      previous?.key === active?.key && previous?.node === active?.node
-        ? previous
-        : active,
+      previous?.key === active?.key && previous?.node === active?.node ? previous : active
     );
   };
 
@@ -311,7 +282,7 @@ export function useComposerEditor({
     setQuery(null);
   };
 
-  const publish = (reason: ComposerChangeDetails["reason"] = "input"): void => {
+  const publish = (reason: ComposerChangeDetails['reason'] = 'input'): void => {
     const input = inputRef.current;
     if (!input || composing.current || disabled || readOnly) return;
     const next = readValue(input);
@@ -321,10 +292,8 @@ export function useComposerEditor({
         const before = pendingInput.current;
         const now = Date.now();
         const group =
-          reason === "input" &&
-          /^(insertText|deleteContentBackward|deleteContentForward)$/.test(
-            before.type,
-          ) &&
+          reason === 'input' &&
+          /^(insertText|deleteContentBackward|deleteContentForward)$/.test(before.type) &&
           previous.inputType === before.type &&
           now - previous.timestamp < 1000 &&
           before.selection?.anchor === previous.current.selection?.anchor &&
@@ -340,7 +309,7 @@ export function useComposerEditor({
         previous.inputType = before.type;
         previous.timestamp = now;
       }
-      pendingInput.current = { type: "", selection: null };
+      pendingInput.current = { type: '', selection: null };
     }
     if (!equalValue(next, value)) onValueChange(next, { reason });
     forceReconcile((revision) => revision + 1);
@@ -361,10 +330,10 @@ export function useComposerEditor({
     )
       return;
     pendingInput.current = {
-      type: "selection",
+      type: 'selection',
       selection: readSelection(input),
     };
-    if (suggestion.type === "action" && onAction) {
+    if (suggestion.type === 'action' && onAction) {
       const range = document.createRange();
       range.setStart(query.node, query.start);
       range.setEnd(query.node, query.end);
@@ -373,13 +342,13 @@ export function useComposerEditor({
       const selection = window.getSelection();
       selection?.removeAllRanges();
       selection?.addRange(range);
-      publish("selection");
+      publish('selection');
       setQuery(null);
       onAction(suggestion, query);
       return;
     }
     insertItem(input, query, suggestion);
-    publish("selection");
+    publish('selection');
     setQuery(null);
   };
 
@@ -406,9 +375,9 @@ export function useComposerEditor({
     const end = Math.max(selection.anchor, selection.focus);
     const preceding = text.slice(0, start);
     const following = text.slice(end);
-    const prefix = preceding && !/\s$/u.test(preceding) ? " " : "";
-    const suffix = following && !/^\s/u.test(following) ? " " : "";
-    pendingInput.current = { type: "trigger", selection: readSelection(input) };
+    const prefix = preceding && !/\s$/u.test(preceding) ? ' ' : '';
+    const suffix = following && !/^\s/u.test(following) ? ' ' : '';
+    pendingInput.current = { type: 'trigger', selection: readSelection(input) };
     insertPlainText(input, `${prefix}${character}${suffix}`);
     if (suffix) {
       const caret = start + prefix.length + character.length;
@@ -420,17 +389,11 @@ export function useComposerEditor({
 
   historyAction.current = (direction) => {
     const input = inputRef.current;
-    if (
-      !input ||
-      input instanceof HTMLTextAreaElement ||
-      disabled ||
-      readOnly ||
-      composing.current
-    )
+    if (!input || input instanceof HTMLTextAreaElement || disabled || readOnly || composing.current)
       return;
     const state = history.current;
-    const source = direction === "undo" ? state.past : state.future;
-    const destination = direction === "undo" ? state.future : state.past;
+    const source = direction === 'undo' ? state.past : state.future;
+    const destination = direction === 'undo' ? state.future : state.past;
     const snapshot = source.pop();
     if (!snapshot) return;
     destination.push({
@@ -438,10 +401,10 @@ export function useComposerEditor({
       selection: readSelection(input),
     });
     state.current = snapshot;
-    state.inputType = "";
+    state.inputType = '';
     writeValue(input, snapshot.value);
     restoreSelection(input, snapshot.selection);
-    onValueChange(snapshot.value, { reason: "history" });
+    onValueChange(snapshot.value, { reason: 'history' });
     forceReconcile((revision) => revision + 1);
     syncTokenHosts(input);
     dismissSuggestions();
@@ -472,21 +435,17 @@ export function useComposerEditor({
       !(event.currentTarget instanceof HTMLTextAreaElement) &&
       (event.metaKey || event.ctrlKey) &&
       !event.altKey &&
-      (event.key.toLowerCase() === "z" ||
-        (event.ctrlKey && event.key.toLowerCase() === "y"))
+      (event.key.toLowerCase() === 'z' || (event.ctrlKey && event.key.toLowerCase() === 'y'))
     ) {
       event.preventDefault();
-      historyAction.current(
-        event.shiftKey || event.key.toLowerCase() === "y" ? "redo" : "undo",
-      );
+      historyAction.current(event.shiftKey || event.key.toLowerCase() === 'y' ? 'redo' : 'undo');
       return;
     }
     if (
-      event.key === "Enter" &&
+      event.key === 'Enter' &&
       !event.shiftKey &&
-      (submitOnEnter === "always" ||
-        (submitOnEnter === "desktop" &&
-          window.matchMedia("(pointer: fine)").matches))
+      (submitOnEnter === 'always' ||
+        (submitOnEnter === 'desktop' && window.matchMedia('(pointer: fine)').matches))
     ) {
       event.preventDefault();
       submit();
@@ -511,17 +470,16 @@ export function useComposerEditor({
         current: { value: next, selection: null },
         past: [],
         future: [],
-        inputType: "",
+        inputType: '',
         timestamp: 0,
       };
       dismissSuggestions();
-      onValueChange(next, { reason: "reset" });
+      onValueChange(next, { reason: 'reset' });
       forceReconcile((revision) => revision + 1);
     },
     formProps: {
       onSubmit: (event: FormEvent<HTMLFormElement>) => {
-        if (event.defaultPrevented || event.target !== event.currentTarget)
-          return;
+        if (event.defaultPrevented || event.target !== event.currentTarget) return;
         event.preventDefault();
         performSubmit();
       },
@@ -529,12 +487,12 @@ export function useComposerEditor({
     inputProps: {
       ref: setInputRef,
       contentEditable: isTextarea ? undefined : !disabled && !readOnly,
-      role: "textbox",
+      role: 'textbox',
       tabIndex: disabled ? -1 : 0,
       suppressContentEditableWarning: true,
-      "aria-disabled": disabled || undefined,
-      "aria-readonly": readOnly || undefined,
-      "aria-multiline": true,
+      'aria-disabled': disabled || undefined,
+      'aria-readonly': readOnly || undefined,
+      'aria-multiline': true,
       onKeyDown,
       onKeyUp: (event) => {
         if (!event.defaultPrevented && !composing.current) updateQuery();
@@ -542,8 +500,7 @@ export function useComposerEditor({
       onClick: updateQuery,
       onFocus: updateQuery,
       onBlur: (event) => {
-        lastSelection.current =
-          readSelection(event.currentTarget) ?? lastSelection.current;
+        lastSelection.current = readSelection(event.currentTarget) ?? lastSelection.current;
         dismissedQuery.current = null;
         setQuery(null);
       },
@@ -553,7 +510,7 @@ export function useComposerEditor({
       },
       onCompositionStart: () => {
         pendingInput.current = {
-          type: "composition",
+          type: 'composition',
           selection: inputRef.current ? readSelection(inputRef.current) : null,
         };
         composing.current = true;
@@ -572,11 +529,7 @@ export function useComposerEditor({
         forceReconcile((revision) => revision + 1);
       },
       onCopy: (event) => {
-        if (
-          event.defaultPrevented ||
-          event.currentTarget instanceof HTMLTextAreaElement
-        )
-          return;
+        if (event.defaultPrevented || event.currentTarget instanceof HTMLTextAreaElement) return;
         const selection = window.getSelection();
         if (
           !selection?.rangeCount ||
@@ -585,22 +538,15 @@ export function useComposerEditor({
           !event.currentTarget.contains(selection.focusNode)
         )
           return;
-        const fragment = document.createElement("div");
+        const fragment = document.createElement('div');
         fragment.append(selection.getRangeAt(0).cloneContents());
         const copiedValue = readValue(fragment, false);
-        event.clipboardData.setData("text/plain", getComposerText(copiedValue));
-        event.clipboardData.setData(
-          COMPOSER_CLIPBOARD_TYPE,
-          JSON.stringify(copiedValue),
-        );
+        event.clipboardData.setData('text/plain', getComposerText(copiedValue));
+        event.clipboardData.setData(COMPOSER_CLIPBOARD_TYPE, JSON.stringify(copiedValue));
         event.preventDefault();
       },
       onCut: (event) => {
-        if (
-          event.defaultPrevented ||
-          event.currentTarget instanceof HTMLTextAreaElement
-        )
-          return;
+        if (event.defaultPrevented || event.currentTarget instanceof HTMLTextAreaElement) return;
         const selection = window.getSelection();
         if (
           !selection?.rangeCount ||
@@ -609,37 +555,30 @@ export function useComposerEditor({
           !event.currentTarget.contains(selection.focusNode)
         )
           return;
-        const fragment = document.createElement("div");
+        const fragment = document.createElement('div');
         fragment.append(selection.getRangeAt(0).cloneContents());
         const copiedValue = readValue(fragment, false);
-        event.clipboardData.setData("text/plain", getComposerText(copiedValue));
-        event.clipboardData.setData(
-          COMPOSER_CLIPBOARD_TYPE,
-          JSON.stringify(copiedValue),
-        );
+        event.clipboardData.setData('text/plain', getComposerText(copiedValue));
+        event.clipboardData.setData(COMPOSER_CLIPBOARD_TYPE, JSON.stringify(copiedValue));
         event.preventDefault();
         if (disabled || readOnly || composing.current) return;
         pendingInput.current = {
-          type: "cut",
+          type: 'cut',
           selection: readSelection(event.currentTarget),
         };
         selection.getRangeAt(0).deleteContents();
         publish();
       },
       onPaste: (event) => {
-        if (
-          event.defaultPrevented ||
-          event.currentTarget instanceof HTMLTextAreaElement
-        )
-          return;
+        if (event.defaultPrevented || event.currentTarget instanceof HTMLTextAreaElement) return;
         event.preventDefault();
         if (disabled || readOnly || composing.current) return;
         pendingInput.current = {
-          type: "paste",
+          type: 'paste',
           selection: readSelection(event.currentTarget),
         };
         const pastedValue = parseComposerClipboard(
-          event.clipboardData.getData(COMPOSER_CLIPBOARD_TYPE),
+          event.clipboardData.getData(COMPOSER_CLIPBOARD_TYPE)
         );
         if (pastedValue) {
           const selection = window.getSelection();
@@ -651,14 +590,11 @@ export function useComposerEditor({
             return;
           const range = selection.getRangeAt(0);
           range.deleteContents();
-          const fragment = document.createElement("div");
+          const fragment = document.createElement('div');
           writeValue(fragment, pastedValue);
           const nodes = Array.from(fragment.childNodes).filter(
             (node) =>
-              !(
-                node instanceof HTMLElement &&
-                node.hasAttribute("data-composer-placeholder")
-              ),
+              !(node instanceof HTMLElement && node.hasAttribute('data-composer-placeholder'))
           );
           const last = nodes.at(-1);
           for (const node of nodes.reverse()) range.insertNode(node);
@@ -666,49 +602,30 @@ export function useComposerEditor({
           range.collapse(true);
           selection.removeAllRanges();
           selection.addRange(range);
-        } else
-          insertPlainText(
-            event.currentTarget,
-            event.clipboardData.getData("text/plain"),
-          );
+        } else insertPlainText(event.currentTarget, event.clipboardData.getData('text/plain'));
         publish();
       },
       onDrop: (event) => {
-        if (
-          event.defaultPrevented ||
-          event.currentTarget instanceof HTMLTextAreaElement
-        )
-          return;
+        if (event.defaultPrevented || event.currentTarget instanceof HTMLTextAreaElement) return;
         event.preventDefault();
         if (disabled || readOnly || composing.current) return;
-        const text = event.dataTransfer.getData("text/plain");
+        const text = event.dataTransfer.getData('text/plain');
         if (!text) return;
         const documentWithCaret = document as Document & {
           caretPositionFromPoint?: (
             x: number,
-            y: number,
+            y: number
           ) => { offsetNode: Node; offset: number } | null;
           caretRangeFromPoint?: (x: number, y: number) => Range | null;
         };
-        const position = documentWithCaret.caretPositionFromPoint?.(
-          event.clientX,
-          event.clientY,
-        );
-        const range = documentWithCaret.caretRangeFromPoint?.(
-          event.clientX,
-          event.clientY,
-        );
+        const position = documentWithCaret.caretPositionFromPoint?.(event.clientX, event.clientY);
+        const range = documentWithCaret.caretRangeFromPoint?.(event.clientX, event.clientY);
         const node = position?.offsetNode ?? range?.startContainer;
         const offset = position?.offset ?? range?.startOffset;
-        if (
-          !node ||
-          offset === undefined ||
-          !event.currentTarget.contains(node)
-        )
-          return;
-        const token = (
-          node instanceof Element ? node : node.parentElement
-        )?.closest("[data-composer-token]");
+        if (!node || offset === undefined || !event.currentTarget.contains(node)) return;
+        const token = (node instanceof Element ? node : node.parentElement)?.closest(
+          '[data-composer-token]'
+        );
         if (token) {
           const afterToken = document.createRange();
           afterToken.setStartAfter(token);
@@ -721,22 +638,17 @@ export function useComposerEditor({
         }
         event.currentTarget.focus({ preventScroll: true });
         pendingInput.current = {
-          type: "drop",
+          type: 'drop',
           selection: readSelection(event.currentTarget),
         };
         insertPlainText(event.currentTarget, text);
         publish();
       },
     },
-    status: trigger?.status ?? "ready",
+    status: trigger?.status ?? 'ready',
     suggestions: {
       submitOnEmptySuggestions,
-      enabled:
-        triggers.length > 0 &&
-        !isTextarea &&
-        !isComposing &&
-        !disabled &&
-        !readOnly,
+      enabled: triggers.length > 0 && !isTextarea && !isComposing && !disabled && !readOnly,
       items: options,
       open,
       onOpenChange: (nextOpen) => {

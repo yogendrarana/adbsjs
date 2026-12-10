@@ -15,13 +15,7 @@ function Crosshair({ className }: { className: string }) {
   );
 }
 
-export function SectionHeader({
-  title,
-  className,
-}: {
-  title: string;
-  className?: string;
-}) {
+export function SectionHeader({ title, className }: { title: string; className?: string }) {
   return (
     <div
       className={cn(

@@ -7,10 +7,7 @@
       "name": "bs-calendar",
       "type": "registry:component",
       "description": "Bikram Sambat calendar for the current year and last 5 years.",
-      "dependencies": [
-        "adbsjs",
-        "lucide-react"
-      ],
+      "dependencies": ["adbsjs", "lucide-react"],
       "files": [
         {
           "path": "packages/demo/bs-calendar/index.tsx",

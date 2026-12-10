@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
-import { getComposerQuery } from "@/lib/composer-query";
+import type { ReactNode } from 'react';
+import { getComposerQuery } from '@/lib/composer-query';
 
 type ComposerPart =
-  | { type: "text"; text: string }
+  | { type: 'text'; text: string }
   | {
-      type: "mention" | "action";
+      type: 'mention' | 'action';
       id: string;
       label: string;
       trigger: string;
@@ -14,7 +14,7 @@ type ComposerPart =
     };
 
 type ComposerValue = readonly ComposerPart[];
-type ComposerTokenPart = Exclude<ComposerPart, { type: "text" }>;
+type ComposerTokenPart = Exclude<ComposerPart, { type: 'text' }>;
 
 type ComposerItemValue = {
   id: string;
@@ -22,7 +22,7 @@ type ComposerItemValue = {
   disabled?: boolean;
   description?: string;
   icon?: ReactNode;
-  type?: "mention" | "action" | "text";
+  type?: 'mention' | 'action' | 'text';
   kind?: string;
   data?: string;
   text?: string;
@@ -31,7 +31,7 @@ type ComposerItemValue = {
 type ComposerTrigger = {
   character: string;
   items: readonly ComposerItemValue[];
-  status?: "ready" | "loading" | "error";
+  status?: 'ready' | 'loading' | 'error';
   itemsFor?: string;
   queryKey?: string;
   showEmpty?: boolean;
@@ -54,16 +54,13 @@ type ActiveQuery = ComposerQuery & {
 function pushText(parts: ComposerPart[], text: string): void {
   if (!text) return;
   const previous = parts[parts.length - 1];
-  if (previous?.type === "text") previous.text += text;
-  else parts.push({ type: "text", text });
+  if (previous?.type === 'text') previous.text += text;
+  else parts.push({ type: 'text', text });
 }
 
-function readValue(
-  root: HTMLElement,
-  ignoreTrailingPlaceholder = true,
-): ComposerValue {
+function readValue(root: HTMLElement, ignoreTrailingPlaceholder = true): ComposerValue {
   if (root instanceof HTMLTextAreaElement) {
-    return root.value ? [{ type: "text", text: root.value }] : [];
+    return root.value ? [{ type: 'text', text: root.value }] : [];
   }
   const parts: ComposerPart[] = [];
   function children(parent: HTMLElement): void {
@@ -75,43 +72,29 @@ function readValue(
       }
       if (!(node instanceof HTMLElement)) continue;
       const tokenType = node.dataset.composerToken;
-      if (tokenType === "mention" || tokenType === "action") {
+      if (tokenType === 'mention' || tokenType === 'action') {
         parts.push({
           type: tokenType,
-          id: node.dataset.id ?? "",
-          label: node.dataset.label ?? "",
-          trigger: node.dataset.trigger ?? "@",
+          id: node.dataset.id ?? '',
+          label: node.dataset.label ?? '',
+          trigger: node.dataset.trigger ?? '@',
           ...(node.dataset.kind ? { kind: node.dataset.kind } : {}),
-          ...(node.dataset.data !== undefined
-            ? { data: node.dataset.data }
-            : {}),
-          ...(node.dataset.text !== undefined
-            ? { text: node.dataset.text }
-            : {}),
+          ...(node.dataset.data !== undefined ? { data: node.dataset.data } : {}),
+          ...(node.dataset.text !== undefined ? { text: node.dataset.text } : {}),
         });
-      } else if (node.tagName === "BR") {
-        if (node.hasAttribute("data-composer-placeholder")) continue;
+      } else if (node.tagName === 'BR') {
+        if (node.hasAttribute('data-composer-placeholder')) continue;
         // Browsers end empty lines with a placeholder BR, which is not another newline.
-        if (!ignoreTrailingPlaceholder || index !== nodes.length - 1)
-          pushText(parts, "\n");
+        if (!ignoreTrailingPlaceholder || index !== nodes.length - 1) pushText(parts, '\n');
       } else {
-        const isBlock = node.tagName === "DIV" || node.tagName === "P";
-        if (
-          isBlock &&
-          index > 0 &&
-          !(nodes[index - 1] instanceof HTMLBRElement)
-        )
-          pushText(parts, "\n");
+        const isBlock = node.tagName === 'DIV' || node.tagName === 'P';
+        if (isBlock && index > 0 && !(nodes[index - 1] instanceof HTMLBRElement))
+          pushText(parts, '\n');
         children(node);
         if (isBlock && index < nodes.length - 1) {
           const next = nodes[index + 1];
-          if (
-            !(
-              next instanceof HTMLElement &&
-              (next.tagName === "DIV" || next.tagName === "P")
-            )
-          )
-            pushText(parts, "\n");
+          if (!(next instanceof HTMLElement && (next.tagName === 'DIV' || next.tagName === 'P')))
+            pushText(parts, '\n');
         }
       }
     }
@@ -123,7 +106,7 @@ function readValue(
 function normalizeValue(value: ComposerValue): ComposerValue {
   const parts: ComposerPart[] = [];
   for (const part of value) {
-    if (part.type === "text") pushText(parts, part.text);
+    if (part.type === 'text') pushText(parts, part.text);
     else parts.push(part);
   }
   return parts;
@@ -136,10 +119,9 @@ function equalValue(left: ComposerValue, right: ComposerValue): boolean {
     a.length === b.length &&
     a.every((part, index) => {
       const other = b[index];
-      if (part.type === "text")
-        return other?.type === "text" && part.text === other.text;
+      if (part.type === 'text') return other?.type === 'text' && part.text === other.text;
       return (
-        other?.type !== "text" &&
+        other?.type !== 'text' &&
         other?.type === part.type &&
         other.id === part.id &&
         other.label === part.label &&
@@ -155,15 +137,13 @@ function equalValue(left: ComposerValue, right: ComposerValue): boolean {
 function getComposerText(value: ComposerValue): string {
   return value
     .map((part) =>
-      part.type === "text"
-        ? part.text
-        : (part.text ?? `${part.trigger}${part.label}`),
+      part.type === 'text' ? part.text : (part.text ?? `${part.trigger}${part.label}`)
     )
-    .join("");
+    .join('');
 }
 
 function createToken(part: ComposerTokenPart): HTMLSpanElement {
-  const token = document.createElement("span");
+  const token = document.createElement('span');
   token.dataset.composerToken = part.type;
   token.dataset.id = part.id;
   token.dataset.label = part.label;
@@ -171,12 +151,12 @@ function createToken(part: ComposerTokenPart): HTMLSpanElement {
   if (part.kind) token.dataset.kind = part.kind;
   if (part.data !== undefined) token.dataset.data = part.data;
   if (part.text !== undefined) token.dataset.text = part.text;
-  token.contentEditable = "false";
-  const fallback = document.createElement("span");
-  fallback.dataset.slot = "composer-token-fallback";
+  token.contentEditable = 'false';
+  const fallback = document.createElement('span');
+  fallback.dataset.slot = 'composer-token-fallback';
   fallback.textContent = part.text ?? `${part.trigger}${part.label}`;
-  const renderer = document.createElement("span");
-  renderer.dataset.slot = "composer-token-renderer";
+  const renderer = document.createElement('span');
+  renderer.dataset.slot = 'composer-token-renderer';
   token.append(fallback, renderer);
   return token;
 }
@@ -188,12 +168,12 @@ function writeValue(root: HTMLElement, value: ComposerValue): void {
   }
   const fragment = document.createDocumentFragment();
   for (const part of value) {
-    if (part.type !== "text") fragment.append(createToken(part));
+    if (part.type !== 'text') fragment.append(createToken(part));
     else if (part.text) fragment.append(document.createTextNode(part.text));
   }
-  if (getComposerText(value).endsWith("\n")) {
-    const placeholder = document.createElement("br");
-    placeholder.dataset.composerPlaceholder = "";
+  if (getComposerText(value).endsWith('\n')) {
+    const placeholder = document.createElement('br');
+    placeholder.dataset.composerPlaceholder = '';
     fragment.append(placeholder);
   }
   root.replaceChildren(fragment);
@@ -209,7 +189,7 @@ function insertPlainText(root: HTMLElement, text: string): void {
     return;
   const range = selection.getRangeAt(0);
   range.deleteContents();
-  const node = document.createTextNode(text.replace(/\r\n?/g, "\n"));
+  const node = document.createTextNode(text.replace(/\r\n?/g, '\n'));
   range.insertNode(node);
   range.setStart(node, node.length);
   range.collapse(true);
@@ -217,17 +197,14 @@ function insertPlainText(root: HTMLElement, text: string): void {
   selection.addRange(range);
 }
 
-function placeCaretAfterToken(
-  root: HTMLElement,
-  selection: Selection | null,
-): void {
+function placeCaretAfterToken(root: HTMLElement, selection: Selection | null): void {
   if (!selection?.rangeCount) return;
   const range = selection.getRangeAt(0);
   if (!range.collapsed) return;
   const anchor = selection.anchorNode;
-  const token = (
-    anchor instanceof Element ? anchor : anchor?.parentElement
-  )?.closest("[data-composer-token]");
+  const token = (anchor instanceof Element ? anchor : anchor?.parentElement)?.closest(
+    '[data-composer-token]'
+  );
   if (token && root.contains(token)) {
     const next = token.nextSibling;
     if (next instanceof Text && /^\s/u.test(next.data)) {
@@ -235,7 +212,7 @@ function placeCaretAfterToken(
     } else if (token.parentNode) {
       selection.collapse(
         token.parentNode,
-        Array.from(token.parentNode.childNodes).indexOf(token) + 1,
+        Array.from(token.parentNode.childNodes).indexOf(token) + 1
       );
     }
     return;
@@ -246,24 +223,15 @@ function placeCaretAfterToken(
       selection.collapse(startContainer, startOffset + 1);
   } else {
     const next = startContainer.childNodes[startOffset];
-    if (next instanceof Text && /^\s/u.test(next.data))
-      selection.collapse(next, 1);
+    if (next instanceof Text && /^\s/u.test(next.data)) selection.collapse(next, 1);
   }
 }
 
-function currentQuery(
-  root: HTMLElement,
-  triggers: readonly ComposerTrigger[],
-): ActiveQuery | null {
+function currentQuery(root: HTMLElement, triggers: readonly ComposerTrigger[]): ActiveQuery | null {
   const selection = window.getSelection();
-  if (!selection?.isCollapsed || !root.contains(selection.anchorNode))
-    return null;
+  if (!selection?.isCollapsed || !root.contains(selection.anchorNode)) return null;
   const node = selection.anchorNode;
-  if (
-    !(node instanceof Text) ||
-    node.parentElement?.closest("[data-composer-token]")
-  )
-    return null;
+  if (!(node instanceof Text) || node.parentElement?.closest('[data-composer-token]')) return null;
   let caret = selection.anchorOffset;
   let merged = false;
   // Paste and token deletion can leave one query split across adjacent text nodes.
@@ -284,13 +252,13 @@ function currentQuery(
   const query = getComposerQuery(
     node.data,
     caret,
-    triggers.map((trigger) => trigger.character),
+    triggers.map((trigger) => trigger.character)
   );
   if (
     !query ||
     query.text.length >
-      (triggers.find((trigger) => trigger.character === query.character)
-        ?.maxQueryLength ?? Number.POSITIVE_INFINITY)
+      (triggers.find((trigger) => trigger.character === query.character)?.maxQueryLength ??
+        Number.POSITIVE_INFINITY)
   )
     return null;
   if (
@@ -310,41 +278,39 @@ function currentQuery(
 function getFilteredItems(
   trigger: ComposerTrigger | undefined,
   query: ActiveQuery | null,
-  defaultFilter: (text: string, query: string) => boolean,
+  defaultFilter: (text: string, query: string) => boolean
 ): readonly ComposerItemValue[] {
   if (
     !trigger ||
     !query ||
-    (trigger.status && trigger.status !== "ready") ||
+    (trigger.status && trigger.status !== 'ready') ||
     (trigger.itemsFor !== undefined && trigger.itemsFor !== query.text) ||
     (trigger.queryKey !== undefined && trigger.queryKey !== query.key)
   )
     return [];
   if (trigger.filter === null) return trigger.items;
   return trigger.items.filter((item) =>
-    trigger.filter
-      ? trigger.filter(item, query.text)
-      : defaultFilter(item.label, query.text),
+    trigger.filter ? trigger.filter(item, query.text) : defaultFilter(item.label, query.text)
   );
 }
 
 function hasVisibleItems(
   trigger: ComposerTrigger | undefined,
-  options: readonly ComposerItemValue[],
+  options: readonly ComposerItemValue[]
 ): boolean {
   return Boolean(
     trigger &&
       (options.length ||
         trigger.showEmpty ||
-        trigger.status === "loading" ||
-        trigger.status === "error"),
+        trigger.status === 'loading' ||
+        trigger.status === 'error')
   );
 }
 
 function insertItem(
   input: HTMLDivElement,
   query: ActiveQuery,
-  suggestion: ComposerItemValue,
+  suggestion: ComposerItemValue
 ): void {
   const range = document.createRange();
   range.setStart(query.node, query.start);
@@ -354,10 +320,10 @@ function insertItem(
   selection?.addRange(range);
   input.focus({ preventScroll: true });
   const node =
-    suggestion.type === "text"
+    suggestion.type === 'text'
       ? document.createTextNode(suggestion.text ?? suggestion.label)
       : createToken({
-          type: suggestion.type ?? "mention",
+          type: suggestion.type ?? 'mention',
           id: suggestion.id,
           label: suggestion.label,
           trigger: query.character,
@@ -366,7 +332,7 @@ function insertItem(
           ...(suggestion.text !== undefined ? { text: suggestion.text } : {}),
         });
   const hasSeparator = /^\s/u.test(query.node.data.slice(query.end));
-  const trailingSpace = hasSeparator ? "" : " ";
+  const trailingSpace = hasSeparator ? '' : ' ';
   range.deleteContents();
   const space = trailingSpace ? document.createTextNode(trailingSpace) : null;
   if (space) range.insertNode(space);
@@ -388,13 +354,9 @@ function readSelection(input: HTMLElement): ComposerSelection | null {
     return document.activeElement === input
       ? {
           anchor:
-            input.selectionDirection === "backward"
-              ? input.selectionEnd
-              : input.selectionStart,
+            input.selectionDirection === 'backward' ? input.selectionEnd : input.selectionStart,
           focus:
-            input.selectionDirection === "backward"
-              ? input.selectionStart
-              : input.selectionEnd,
+            input.selectionDirection === 'backward' ? input.selectionStart : input.selectionEnd,
         }
       : null;
   }
@@ -410,7 +372,7 @@ function readSelection(input: HTMLElement): ComposerSelection | null {
     const range = document.createRange();
     range.selectNodeContents(input);
     range.setEnd(node, position);
-    const fragment = document.createElement("div");
+    const fragment = document.createElement('div');
     fragment.append(range.cloneContents());
     return getComposerText(readValue(fragment, false)).length;
   }
@@ -420,16 +382,13 @@ function readSelection(input: HTMLElement): ComposerSelection | null {
   };
 }
 
-function restoreSelection(
-  input: HTMLElement,
-  selection: ComposerSelection | null,
-): void {
+function restoreSelection(input: HTMLElement, selection: ComposerSelection | null): void {
   if (!selection) return;
   if (input instanceof HTMLTextAreaElement) {
     input.setSelectionRange(
       Math.min(selection.anchor, selection.focus),
       Math.max(selection.anchor, selection.focus),
-      selection.anchor > selection.focus ? "backward" : "forward",
+      selection.anchor > selection.focus ? 'backward' : 'forward'
     );
     return;
   }
@@ -438,11 +397,8 @@ function restoreSelection(
     for (const [index, node] of Array.from(input.childNodes).entries()) {
       const length =
         node instanceof HTMLElement && node.dataset.composerToken
-          ? (
-              node.dataset.text ??
-              `${node.dataset.trigger ?? ""}${node.dataset.label ?? ""}`
-            ).length
-          : (node.textContent ?? "").length;
+          ? (node.dataset.text ?? `${node.dataset.trigger ?? ''}${node.dataset.label ?? ''}`).length
+          : (node.textContent ?? '').length;
       if (remaining <= length) {
         if (node instanceof Text) return [node, remaining];
         return [input, index + (remaining > 0 ? 1 : 0)];
@@ -453,9 +409,7 @@ function restoreSelection(
   }
   const [anchor, anchorOffset] = point(selection.anchor);
   const [focus, focusOffset] = point(selection.focus);
-  window
-    .getSelection()
-    ?.setBaseAndExtent(anchor, anchorOffset, focus, focusOffset);
+  window.getSelection()?.setBaseAndExtent(anchor, anchorOffset, focus, focusOffset);
 }
 
 type ComposerSnapshot = {

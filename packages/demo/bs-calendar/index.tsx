@@ -23,10 +23,7 @@ export function BsCalendarDemo() {
   }, []);
 
   const currentYear = today.getYear();
-  const years = useMemo(
-    () => Array.from({ length: 6 }, (_, i) => currentYear - i),
-    [currentYear]
-  );
+  const years = useMemo(() => Array.from({ length: 6 }, (_, i) => currentYear - i), [currentYear]);
 
   const [lang, setLang] = useState<Lang>('en');
   const [year, setYear] = useState<number>(currentYear);

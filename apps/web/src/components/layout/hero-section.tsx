@@ -18,20 +18,16 @@ export function HeroSection() {
             <span>Bikram Sambat (BS)</span>
           </h1>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <Button size="sm" render={<Link href="/docs" />}>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <Button size="lg" render={<Link href="/docs" />}>
               <BookOpen />
               Read Docs
             </Button>
             <Button
               variant="outline"
-              size="sm"
+              size="lg"
               render={
-                <a
-                  href="https://github.com/yogendrarana/adbsjs"
-                  target="_blank"
-                  rel="noreferrer"
-                />
+                <a href="https://github.com/yogendrarana/adbsjs" target="_blank" rel="noreferrer" />
               }
             >
               GitHub

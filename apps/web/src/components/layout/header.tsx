@@ -1,12 +1,12 @@
 'use client';
 
-import { Star } from 'lucide-react';
 import Link from 'next/link';
 
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Separator } from '../ui/separator';
 
 function GitHubIcon() {
   return (
@@ -34,11 +34,7 @@ export function Header({ githubStars }: { githubStars: number | null }) {
         </Link>
 
         <div className="flex items-center gap-2">
-          <Button
-            variant={isDocs ? 'default' : 'outline'}
-            size="sm"
-            render={<Link href="/docs" />}
-          >
+          <Button variant={isDocs ? 'default' : 'outline'} size="sm" render={<Link href="/docs" />}>
             Docs
           </Button>
 
@@ -46,21 +42,15 @@ export function Header({ githubStars }: { githubStars: number | null }) {
             variant="outline"
             size="sm"
             render={
-              <a
-                href="https://github.com/yogendrarana/adbsjs"
-                target="_blank"
-                rel="noreferrer"
-              />
+              <a href="https://github.com/yogendrarana/adbsjs" target="_blank" rel="noreferrer" />
             }
           >
             <GitHubIcon />
             <span className="hidden sm:inline">GitHub</span>
-            {githubStars !== null && githubStars > 1 && (
-              <Badge variant="secondary" size="sm" className="font-mono">
-                <Star className="size-2.5" />
-                {githubStars}
-              </Badge>
-            )}
+            <Separator orientation="vertical" />
+            <Badge variant="secondary" size="sm" className="font-mono">
+              <span className="text-xs sm:text-md">{githubStars}</span>
+            </Badge>
           </Button>
 
           <ThemeToggle />
